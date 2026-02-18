@@ -1,8 +1,8 @@
 import numpy as np
 
-import jesse.helpers as jh
-from jesse.config import config, reset_config
-from jesse.store import store
+import nezuko.helpers as jh
+from nezuko.config import config, reset_config
+from nezuko.store import store
 
 
 def set_up():

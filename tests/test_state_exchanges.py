@@ -1,8 +1,8 @@
-from jesse.config import config, reset_config
-from jesse.enums import exchanges
-from jesse.store import store
-from jesse.routes import router
-from jesse.services import exchange_service, order_service, position_service
+from nezuko.config import config, reset_config
+from nezuko.enums import exchanges
+from nezuko.store import store
+from nezuko.routes import router
+from nezuko.services import exchange_service, order_service, position_service
 
 
 def set_up():

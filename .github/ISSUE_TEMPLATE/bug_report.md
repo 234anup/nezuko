@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 <!--
-IMPORTANT: Please open an issue ONLY if you find something wrong with the source code. For questions and feedback use Discord (https://jesse.trade/discord). Also make sure to give the documentation (https://docs.jesse.trade/) and FAQ (https://jesse.trade/help) a good read to eliminate the possibility of causing the problem due to wrong usage. Make sure you are using the most recent version `pip show jesse` and updated all requirements `pip install -r https://raw.githubusercontent.com/jesse-ai/jesse/master/requirements.txt`.
+IMPORTANT: Please open an issue ONLY if you find something wrong with the source code. For questions and feedback use Discord (https://nezuko.trade/discord). Also make sure to give the documentation (https://docs.nezuko.trade/) and FAQ (https://nezuko.trade/help) a good read to eliminate the possibility of causing the problem due to wrong usage. Make sure you are using the most recent version `pip show nezuko` and updated all requirements `pip install -r https://raw.githubusercontent.com/nezuko-ai/nezuko/master/requirements.txt`.
 -->
 
 **Describe the bug**
@@ -27,7 +27,7 @@ If applicable, add screenshots to help explain your problem.
 
 **Enviroment (please complete the following information):**
  - OS: [e.g. iOS, Windows, Ubuntu, Docker]
- - Version [use `pip show jesse`] 
+ - Version [use `pip show nezuko`] 
 
 
 **Additional context**

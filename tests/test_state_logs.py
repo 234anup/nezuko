@@ -1,6 +1,6 @@
-import jesse.helpers as jh
-import jesse.services.logger as logger
-from jesse.store import store
+import nezuko.helpers as jh
+import nezuko.services.logger as logger
+from nezuko.store import store
 
 
 def set_up():

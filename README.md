@@ -1,7 +1,7 @@
 <div align="center">
 <br>
 <p align="center">
-<img src="assets/jesse-logo.png" alt="Jesse" height="72" />
+<img src="assets/nezuko-logo.png" alt="Nezuko" height="72" />
 </p>
 
 <p align="center">
@@ -9,24 +9,24 @@ Algo-trading was 😵‍💫, we made it 🤩
 </p>
 </div>
 
-# Jesse
-[![PyPI](https://img.shields.io/pypi/v/jesse)](https://pypi.org/project/jesse)
-[![Downloads](https://pepy.tech/badge/jesse)](https://pepy.tech/project/jesse)
-[![Docker Pulls](https://img.shields.io/docker/pulls/salehmir/jesse)](https://hub.docker.com/r/salehmir/jesse)
-[![GitHub](https://img.shields.io/github/license/jesse-ai/jesse)](https://github.com/jesse-ai/jesse)
-[![coverage](https://codecov.io/gh/jesse-ai/jesse/graph/badge.svg)](https://codecov.io/gh/jesse-ai/jesse)
+# Nezuko
+[![PyPI](https://img.shields.io/pypi/v/nezuko)](https://pypi.org/project/nezuko)
+[![Downloads](https://pepy.tech/badge/nezuko)](https://pepy.tech/project/nezuko)
+[![Docker Pulls](https://img.shields.io/docker/pulls/salehmir/nezuko)](https://hub.docker.com/r/salehmir/nezuko)
+[![GitHub](https://img.shields.io/github/license/nezuko-ai/nezuko)](https://github.com/nezuko-ai/nezuko)
+[![coverage](https://codecov.io/gh/nezuko-ai/nezuko/graph/badge.svg)](https://codecov.io/gh/nezuko-ai/nezuko)
 
 ---
 
-Jesse is an advanced crypto trading framework that aims to **simplify** **researching** and defining **YOUR OWN trading strategies** for backtesting, optimizing, and live trading.
+Nezuko is an advanced crypto trading framework that aims to **simplify** **researching** and defining **YOUR OWN trading strategies** for backtesting, optimizing, and live trading.
 
-## What is Jesse?
-Watch this video to get a quick overview of Jesse:
+## What is Nezuko?
+Watch this video to get a quick overview of Nezuko:
 
-[![Jesse Overview](https://img.youtube.com/vi/0EqN3OOqeJM/0.jpg)](https://www.youtube.com/watch?v=0EqN3OOqeJM)
+[![Nezuko Overview](https://img.youtube.com/vi/0EqN3OOqeJM/0.jpg)](https://www.youtube.com/watch?v=0EqN3OOqeJM)
 
-## Why Jesse?
-In short, Jesse is more **accurate** than other solutions, and way more **simple**. 
+## Why Nezuko?
+In short, Nezuko is more **accurate** than other solutions, and way more **simple**. 
 In fact, it is so simple that in case you already know Python, you can get started today, in **matter of minutes**, instead of **weeks and months**. 
 
 ## Key Features
@@ -43,11 +43,11 @@ In fact, it is so simple that in case you already know Python, you can get start
 - 📈 **Leveraged and Short-Selling**: First-class support for leveraged trading and short-selling.
 - 🔀 **Partial Fills**: Supports entering and exiting positions in multiple orders, allowing for greater flexibility.
 - 🔔 **Advanced Alerts**: Create real-time alerts within your strategies for effective monitoring.
-- 🤖 **JesseGPT**: Jesse has its own GPT, JesseGPT, that can help you write strategies, optimize them, debug them, and much more.
+- 🤖 **NezukoGPT**: Nezuko has its own GPT, NezukoGPT, that can help you write strategies, optimize them, debug them, and much more.
 - 🔧 **Built-in Code Editor**: Write, edit, and debug your strategies with a built-in code editor.
-- 📺 **Youtube Channel**: Jesse has a Youtube channel with screencast tutorials that go through example strategies step by step.
+- 📺 **Youtube Channel**: Nezuko has a Youtube channel with screencast tutorials that go through example strategies step by step.
 
-## Dive Deeper into Jesse's Capabilities
+## Dive Deeper into Nezuko's Capabilities
 
 ### Stupid Simple
 Craft complex trading strategies with remarkably simple Python. Access 300+ indicators, multi-symbol/timeframe support, spot/futures trading, partial fills, and risk management tools. Focus on logic, not boilerplate.
@@ -71,22 +71,22 @@ class GoldenCross(Strategy):
 ### Backtest
 Execute highly accurate and fast backtests without look-ahead bias. Utilize debugging logs, interactive charts with indicator support, and detailed performance metrics to validate your strategies thoroughly.
 
-![Backtest](https://raw.githubusercontent.com/jesse-ai/storage/refs/heads/master/backtest.gif)
+![Backtest](https://raw.githubusercontent.com/nezuko-ai/storage/refs/heads/master/backtest.gif)
 
 ### Live/Paper Trading
 Deploy strategies live with robust monitoring tools. Supports paper trading, multiple accounts, real-time logs & notifications (Telegram, Slack, Discord), interactive charts, spot/futures, DEX, and a built-in code editor.
 
-![Live/Paper Trading](https://raw.githubusercontent.com/jesse-ai/storage/refs/heads/master/live.gif)
+![Live/Paper Trading](https://raw.githubusercontent.com/nezuko-ai/storage/refs/heads/master/live.gif)
 
 ### Benchmark
 Accelerate research using the benchmark feature. Run batch backtests, compare across timeframes, symbols, and strategies. Filter and sort results by key performance metrics for efficient analysis.
 
-![Benchmark](https://raw.githubusercontent.com/jesse-ai/storage/refs/heads/master/benchmark.gif)
+![Benchmark](https://raw.githubusercontent.com/nezuko-ai/storage/refs/heads/master/benchmark.gif)
 
 ### AI
 Leverage our AI assistant even with limited Python knowledge. Get help writing and improving strategies, implementing ideas, debugging, optimizing, and understanding code. Your personal AI quant.
 
-![AI](https://raw.githubusercontent.com/jesse-ai/storage/refs/heads/master/gpt.gif)
+![AI](https://raw.githubusercontent.com/nezuko-ai/storage/refs/heads/master/gpt.gif)
 
 ### Optimize Your Strategies
 Unsure about optimal parameters? Let the optimization mode decide using simple syntax. Fine-tune any strategy parameter with the Optuna library and easy cross-validation.
@@ -108,21 +108,21 @@ def hyperparameters(self):
 ```
 
 ## Getting Started
-Head over to the "getting started" section of the [documentation](https://docs.jesse.trade/docs/getting-started). The 
+Head over to the "getting started" section of the [documentation](https://docs.nezuko.trade/docs/getting-started). The 
 documentation is **short yet very informative**. 
 
 ## Resources
 
-- [⚡️ Website](https://jesse.trade)
-- [🎓 Documentation](https://docs.jesse.trade)
-- [🎥 Youtube channel (screencast tutorials)](https://jesse.trade/youtube)
-- [🛟 Help center](https://jesse.trade/help)
-- [💬 Discord community](https://jesse.trade/discord)
-- [🤖 JesseGPT](https://jesse.trade/gpt) (Requires a free account)
+- [⚡️ Website](https://nezuko.trade)
+- [🎓 Documentation](https://docs.nezuko.trade)
+- [🎥 Youtube channel (screencast tutorials)](https://nezuko.trade/youtube)
+- [🛟 Help center](https://nezuko.trade/help)
+- [💬 Discord community](https://nezuko.trade/discord)
+- [🤖 NezukoGPT](https://nezuko.trade/gpt) (Requires a free account)
 
 ## What's next?
 
-You can see the project's **[roadmap here](https://docs.jesse.trade/docs/roadmap.html)**. **Subscribe** to our mailing list at [jesse.trade](https://jesse.trade) to get the good stuff as soon they're released. Don't worry, We won't send you spam—Pinky promise.
+You can see the project's **[roadmap here](https://docs.nezuko.trade/docs/roadmap.html)**. **Subscribe** to our mailing list at [nezuko.trade](https://nezuko.trade) to get the good stuff as soon they're released. Don't worry, We won't send you spam—Pinky promise.
 
 ## Disclaimer
 This software is for educational purposes only. USE THE SOFTWARE AT **YOUR OWN RISK**. THE AUTHORS AND ALL AFFILIATES ASSUME **NO RESPONSIBILITY FOR YOUR TRADING RESULTS**. **Do not risk money that you are afraid to lose**. There might be **bugs** in the code - this software DOES NOT come with **ANY warranty**.

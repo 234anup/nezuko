@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from jesse.libs import DynamicNumpyArray
+from nezuko.libs import DynamicNumpyArray
 
 
 def test_append():

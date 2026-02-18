@@ -1,12 +1,12 @@
-import jesse.helpers as jh
-from jesse.config import reset_config
-from jesse.enums import exchanges
-from jesse.factories import candles_from_close_prices
-from jesse.models import ClosedTrade
-from jesse.routes import router
-from jesse.store import store
-from jesse.config import config
-from jesse.testing_utils import single_route_backtest
+import nezuko.helpers as jh
+from nezuko.config import reset_config
+from nezuko.enums import exchanges
+from nezuko.factories import candles_from_close_prices
+from nezuko.models import ClosedTrade
+from nezuko.routes import router
+from nezuko.store import store
+from nezuko.config import config
+from nezuko.testing_utils import single_route_backtest
 
 
 def get_btc_candles():

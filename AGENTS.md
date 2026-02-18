@@ -1,13 +1,13 @@
-# Jesse Repository Guide for AI Agents
+# Nezuko Repository Guide for AI Agents
 
 ## Overview
-The jesse repository is the **core open-source framework** of the Jesse trading system. It contains the main Python codebase for backtesting trading strategies, importing historical data from crypto exchanges, running optimizations, and providing the API backend for the dashboard. It glues together the other repositories and makes them work together.
+The nezuko repository is the **core open-source framework** of the Nezuko trading system. It contains the main Python codebase for backtesting trading strategies, importing historical data from crypto exchanges, running optimizations, and providing the API backend for the dashboard. It glues together the other repositories and makes them work together.
 
 ## Key Characteristics
 
 ### Central Framework
-- **jesse-live depends on this** - Changes here affect live trading
-- **jesse-rust integrates here** - Rust functions are called from this codebase
+- **nezuko-live depends on this** - Changes here affect live trading
+- **nezuko-rust integrates here** - Rust functions are called from this codebase
 - **dashboard consumes this API** - Frontend uses the FastAPI routes and controller files. 
 
 ### Technology Stack
@@ -26,48 +26,48 @@ When implementing features or fixing bugs:
 3. **Write/update tests** - Maintain test coverage
 4. **Run tests** to verify changes:
    ```bash
-   cd-jesse && pytest
+   cd-nezuko && pytest
    ```
-5. **Consider jesse-live** - Does this affect live trading?
+5. **Consider nezuko-live** - Does this affect live trading?
 6. **Update API routes** if needed - Follow FastAPI patterns
 7. **Don't restart server** unless specifically asked
 
 ### Python Environment
-Use the Jesse Python interpreter:
+Use the Nezuko Python interpreter:
 ```
-/Users/salehmir/miniconda3/envs/jesse3.12/bin/python
+/Users/salehmir/miniconda3/envs/nezuko3.12/bin/python
 ```
 
-### Running Jesse Backend
+### Running Nezuko Backend
 The API server provides routes for the dashboard:
 ```bash
 # Stop any running process
-pkill -f "jesse run"
+pkill -f "nezuko run"
 
-# Start Jesse from bot directory (not jesse/)
-cd /Users/salehmir/codes/jesse/dev-jesse/bot
-/Users/salehmir/miniconda3/envs/jesse3.12/bin/jesse run > /tmp/jesse-output.log 2>&1 &
+# Start Nezuko from bot directory (not nezuko/)
+cd /Users/salehmir/codes/nezuko/dev-nezuko/bot
+/Users/salehmir/miniconda3/envs/nezuko3.12/bin/nezuko run > /tmp/nezuko-output.log 2>&1 &
 
 # Server runs at http://localhost:9001
 
 # Check logs
-tail -f /tmp/jesse-output.log
+tail -f /tmp/nezuko-output.log
 ```
 
-**Important**: Don't restart Jesse after code changes unless explicitly requested.
+**Important**: Don't restart Nezuko after code changes unless explicitly requested.
 
 ### Running Tests
 Run the test suite after changes if asked.
 ```bash
-cd-jesse && pytest
+cd-nezuko && pytest
 ```
 
-If you've updated jesse-rust, run tests after building:
+If you've updated nezuko-rust, run tests after building:
 ```bash
-cd /Users/salehmir/Codes/jesse/dev-jesse/jesse-rust
+cd /Users/salehmir/Codes/nezuko/dev-nezuko/nezuko-rust
 ./build-local.sh
 
-cd /Users/salehmir/Codes/jesse/dev-jesse/jesse
+cd /Users/salehmir/Codes/nezuko/dev-nezuko/nezuko
 pytest
 ```
 
@@ -82,7 +82,7 @@ pytest
 ### API Routes
 - **Default to POST endpoints** unless specifically asked for GET
 - Use FastAPI decorators and patterns
-- Follow the structure of existing routes in `jesse/routes/`
+- Follow the structure of existing routes in `nezuko/routes/`
 - Return proper HTTP status codes and JSON responses
 - Handle errors gracefully
 
@@ -93,14 +93,14 @@ pytest
 - Maintain consistency with the current codebase
 - Try to import only at the top of the file.
 
-### Jesse-Rust Integration
+### Nezuko-Rust Integration
 - When using Rust functions, **assume they exist** - don't add existence checks
 - Update Python code to call new Rust implementations
-- Build jesse-rust locally and run tests to verify integration
-- Performance-critical code should be delegated to jesse-rust when possible
+- Build nezuko-rust locally and run tests to verify integration
+- Performance-critical code should be delegated to nezuko-rust when possible
 
 ## File Structure
-- `jesse/` - Main source code
+- `nezuko/` - Main source code
   - `indicators/` - Technical indicators
   - `modes/` - Backtest, optimize, import modes, monte carlo, etc
   - `routes/` - FastAPI route handlers
@@ -121,13 +121,13 @@ pytest
 - Fix failing tests immediately
 
 ## Related Repositories
-This repository is the foundation of the Jesse ecosystem:
-- **jesse-live** - Depends heavily on jesse for live trading
-- **jesse-rust** - Performance layer integrated into jesse
-- **dashboard-v1** - Frontend that consumes jesse's API
-- **bot** - Jesse project instance that runs the framework
-- **laravel-jesse-trade** - Laravel project that contains the api1 backend of the jesse-trade website.
-- **go-jesse-trade/backend** - Go project that contains the api2 backend of the jesse-trade website.
-- **go-jesse-trade/frontend** - NuxtJS project that contains the frontend of the jesse-trade website.
+This repository is the foundation of the Nezuko ecosystem:
+- **nezuko-live** - Depends heavily on nezuko for live trading
+- **nezuko-rust** - Performance layer integrated into nezuko
+- **dashboard-v1** - Frontend that consumes nezuko's API
+- **bot** - Nezuko project instance that runs the framework
+- **laravel-nezuko-trade** - Laravel project that contains the api1 backend of the nezuko-trade website.
+- **go-nezuko-trade/backend** - Go project that contains the api2 backend of the nezuko-trade website.
+- **go-nezuko-trade/frontend** - NuxtJS project that contains the frontend of the nezuko-trade website.
 - **strategy-executor** - Go project that contains the strategy executor microservice used to execute strategies submitted by the users of the website.
 

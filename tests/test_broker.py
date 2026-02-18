@@ -1,12 +1,12 @@
 import pytest
-from jesse.config import config, reset_config
-from jesse.enums import exchanges, timeframes, order_types
-from jesse.exceptions import OrderNotAllowed
-from jesse.models import Position, Exchange
-from jesse.routes import router
-from jesse.services.broker import Broker
-from jesse.services import order_service, exchange_service, position_service
-from jesse.store import store
+from nezuko.config import config, reset_config
+from nezuko.enums import exchanges, timeframes, order_types
+from nezuko.exceptions import OrderNotAllowed
+from nezuko.models import Position, Exchange
+from nezuko.routes import router
+from nezuko.services.broker import Broker
+from nezuko.services import order_service, exchange_service, position_service
+from nezuko.store import store
 
 
 position: Position = None

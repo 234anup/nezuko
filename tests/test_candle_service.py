@@ -1,5 +1,5 @@
-from jesse.factories import range_candles
-from jesse.services import candle_service
+from nezuko.factories import range_candles
+from nezuko.services import candle_service
 import numpy as np
 
 

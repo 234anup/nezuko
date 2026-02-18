@@ -1,6 +1,6 @@
-from jesse.models import ClosedTrade
-from jesse.store import store
-from jesse.testing_utils import single_route_backtest
+from nezuko.models import ClosedTrade
+from nezuko.store import store
+from nezuko.testing_utils import single_route_backtest
 import numpy as np
 
 

@@ -1,2 +1,2 @@
-include jesse/static/*
-include jesse/static/**/*
+include nezuko/static/*
+include nezuko/static/**/*

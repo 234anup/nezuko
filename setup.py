@@ -10,25 +10,25 @@ with open("README.md", "r", encoding="utf-8") as f:
     LONG_DESCRIPTION = f.read()
 
 setup(
-    name='jesse',
+    name='nezuko',
     version=VERSION,
     author="Saleh Mir",
-    author_email="saleh@jesse.trade",
+    author_email="saleh@nezuko.trade",
     packages=find_packages(),
     description=DESCRIPTION,
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
-    url="https://jesse.trade",
+    url="https://nezuko.trade",
     project_urls={
-        'Documentation': 'https://docs.jesse.trade',
-        'Say Thanks!': 'https://jesse.trade/discord',
-        'Source': 'https://github.com/jesse-ai/jesse',
-        'Tracker': 'https://github.com/jesse-ai/jesse/issues',
+        'Documentation': 'https://docs.nezuko.trade',
+        'Say Thanks!': 'https://nezuko.trade/discord',
+        'Source': 'https://github.com/nezuko-ai/nezuko',
+        'Tracker': 'https://github.com/nezuko-ai/nezuko/issues',
     },
     install_requires=REQUIRED_PACKAGES,
     entry_points='''
         [console_scripts]
-        jesse=jesse.__init__:cli
+        nezuko=nezuko.__init__:cli
     ''',
     classifiers=[
         "Programming Language :: Python :: 3",

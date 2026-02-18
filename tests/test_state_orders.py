@@ -1,10 +1,10 @@
-from jesse.config import config, reset_config
-from jesse.enums import exchanges
-from jesse.factories import fake_order
-from jesse.store import store
-from jesse.routes import router
-from jesse.services import exchange_service, order_service, position_service
-import jesse.helpers as jh
+from nezuko.config import config, reset_config
+from nezuko.enums import exchanges
+from nezuko.factories import fake_order
+from nezuko.store import store
+from nezuko.routes import router
+from nezuko.services import exchange_service, order_service, position_service
+import nezuko.helpers as jh
 
 
 def set_up():

@@ -1,12 +1,12 @@
-import jesse.helpers as jh
-from jesse.config import reset_config
-from jesse.enums import timeframes, exchanges
-from jesse.factories import range_candles
-from jesse.modes import backtest_mode
-from jesse.routes import router
-from jesse.store import store
-from jesse.config import config
-from jesse.services import candle_service
+import nezuko.helpers as jh
+from nezuko.config import reset_config
+from nezuko.enums import timeframes, exchanges
+from nezuko.factories import range_candles
+from nezuko.modes import backtest_mode
+from nezuko.routes import router
+from nezuko.store import store
+from nezuko.config import config
+from nezuko.services import candle_service
 
 
 def test_backtesting_one_route():
