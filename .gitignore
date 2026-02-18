@@ -148,5 +148,5 @@ testing-*.py
 /storage/logs/*
 
 # lsp
-jesse/lsp/
+nezuko/lsp/
 pyrightconfig.json
