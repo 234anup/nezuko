@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nezuko Live Trading Dashboard</title>
+    <link rel="stylesheet" href="/live-trading.css">
+</head>
+<body>
+    <div id="app" class="live-trading-dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Live Trading Dashboard</h1>
+                <div class="header-status">
+                    <span id="connectionStatus" class="status-indicator disconnected">● Disconnected</span>
+                    <span id="tradingMode" class="trading-mode">Paper Mode</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="dashboard-container">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="session-controls">
+                    <h2>Session Control</h2>
+                    
+                    <div class="form-group">
+                        <label for="tradingMode">Trading Mode:</label>
+                        <select id="modeSelect" class="form-control">
+                            <option value="paper">Paper Trading (Simulation)</option>
+                            <option value="real">Real Trading (CAUTION)</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-success">Start Session</button>
+                        <button id="pauseBtn" class="btn btn-warning" disabled>Pause</button>
+                        <button id="resumeBtn" class="btn btn-info" disabled>Resume</button>
+                        <button id="stopBtn" class="btn btn-danger" disabled>Stop Session</button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <h2>Session Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <label>Total Trades</label>
+                            <span id="totalTrades" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <label>Win Rate</label>
+                            <span id="winRate" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <label>Total PnL</label>
+                            <span id="totalPnL" class="stat-value positive">$0.00</span>
+                        </div>
+                        <div class="stat-card">
+                            <label>Total Fees</label>
+                            <span id="totalFees" class="stat-value">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <!-- Positions Section -->
+                <section class="section positions-section">
+                    <h2>Open Positions</h2>
+                    <div id="positionsContainer" class="positions-grid">
+                        <p class="empty-state">No open positions</p>
+                    </div>
+                </section>
+
+                <!-- Active Orders Section -->
+                <section class="section orders-section">
+                    <h2>Active Orders</h2>
+                    <div id="ordersContainer" class="orders-table">
+                        <p class="empty-state">No active orders</p>
+                    </div>
+                </section>
+
+                <!-- Trade History Section -->
+                <section class="section history-section">
+                    <h2>Trade History</h2>
+                    <div id="historyContainer" class="history-table">
+                        <p class="empty-state">No trade history</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar - Market Data -->
+            <div class="market-sidebar">
+                <h2>Market Data</h2>
+                <div id="marketDataContainer" class="market-cards">
+                    <p class="empty-state">Waiting for connection...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log/Status Panel -->
+        <div class="log-panel">
+            <div class="log-header">
+                <h3>Session Log</h3>
+                <button id="clearLogs" class="btn-small">Clear</button>
+            </div>
+            <div id="logContainer" class="log-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal for real trading confirmation -->
+    <div id="realTradingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>⚠️ Real Trading Warning</h2>
+            <p>You are about to enable <strong>REAL TRADING</strong>. This will place actual orders on Binance with real money.</p>
+            <p><strong>Ensure you:</strong></p>
+            <ul>
+                <li>Have tested extensively in paper mode</li>
+                <li>Understand the risks involved</li>
+                <li>Have set proper risk limits</li>
+                <li>Are actively monitoring the session</li>
+            </ul>
+            <p>Do you want to continue?</p>
+            <div class="modal-buttons">
+                <button id="confirmRealTrading" class="btn btn-danger">Yes, Continue to Real Trading</button>
+                <button id="cancelRealTrading" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/live-trading.js"></script>
+</body>
+</html>
