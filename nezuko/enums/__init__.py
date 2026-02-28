@@ -91,6 +91,11 @@ class exchanges:
     GATE_SPOT = 'Gate Spot'
     HYPERLIQUID_PERPETUAL = 'Hyperliquid Perpetual'
     HYPERLIQUID_PERPETUAL_TESTNET = 'Hyperliquid Perpetual Testnet'
+    # Multi-asset market types
+    DUKASCOPY_FOREX = 'Dukascopy Forex'
+    DUKASCOPY_COMMODITY = 'Dukascopy Commodity'
+    YAHOO_FINANCE_FOREX = 'Yahoo Finance Forex'
+    YAHOO_FINANCE_COMMODITY = 'Yahoo Finance Commodity'
 
 
 @dataclass

@@ -12,7 +12,7 @@ from nezuko.services.web import (
     DeleteStrategyRequestJson,
     ImportStrategyRequestJson
 )
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.info import NEZUKO_API2_URL
 
 router = APIRouter(prefix="/strategy", tags=["Strategy"])

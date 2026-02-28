@@ -3,7 +3,7 @@ from typing import List
 import fnc
 
 from nezuko.models.Order import Order
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 class OrdersState:
@@ -34,7 +34,7 @@ class OrdersState:
         """Add order to in-memory state only"""
         key = f'{order.exchange}-{order.symbol}'
 
-        if jh.is_live():
+        if nh.is_live():
             # Check if order with same id already exists
             existing_order = fnc.find(lambda o: o.id == order.id, self.storage.get(key, []))
             if existing_order:

@@ -1,5 +1,5 @@
 from nezuko.strategies import Strategy
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 class CanAddClosedTradeToStore(Strategy):

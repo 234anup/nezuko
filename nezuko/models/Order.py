@@ -1,6 +1,6 @@
 from playhouse.postgres_ext import *
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.enums import order_statuses, order_submitted_via
 from nezuko.services.db import database
 
@@ -135,7 +135,7 @@ class Order(Model):
 
     @property
     def remaining_qty(self) -> float:
-        return jh.prepare_qty(abs(self.qty) - abs(self.filled_qty), self.side)
+        return nh.prepare_qty(abs(self.qty) - abs(self.filled_qty), self.side)
 
 
 if database.is_open():

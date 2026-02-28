@@ -5,7 +5,7 @@ from nezuko.services import auth as authenticator
 from nezuko.modes import data_provider
 from nezuko.services.web import ImportApiKeyRequestJson, LoginRequestJson
 from nezuko.services.env import ENV_VALUES
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 router = APIRouter(prefix="/download", tags=["Download"])
 
 
@@ -36,7 +36,7 @@ def download_api_keys(
     if request_json.password != ENV_VALUES['PASSWORD']:
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     return data_provider.download_api_keys()
 

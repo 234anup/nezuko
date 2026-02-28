@@ -4,16 +4,16 @@ from typing import List
 import numpy as np
 import pandas as pd
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.models import ClosedTrade
 from nezuko.store import store
 from nezuko.routes import router
 
 
 def candles_info(candles_array: np.ndarray) -> dict:
-    period = jh.date_diff_in_days(
-        jh.timestamp_to_arrow(candles_array[0][0]),
-        jh.timestamp_to_arrow(candles_array[-1][0])) + 1
+    period = nh.date_diff_in_days(
+        nh.timestamp_to_arrow(candles_array[0][0]),
+        nh.timestamp_to_arrow(candles_array[-1][0])) + 1
 
     if period > 365:
         duration = f'{period} days ({round(period / 365, 2)} years)'
@@ -294,8 +294,8 @@ def trades(trades_list: List[ClosedTrade], daily_balance: list, final: bool = Tr
     current_balance = 0
 
     for e in store.exchanges.storage:
-        starting_balance += store.exchanges.storage[e].starting_assets[jh.app_currency()]
-        current_balance += store.exchanges.storage[e].assets[jh.app_currency()]
+        starting_balance += store.exchanges.storage[e].starting_assets[nh.app_currency()]
+        current_balance += store.exchanges.storage[e].assets[nh.app_currency()]
 
     if not trades_list:
         return {'total': 0, 'win_rate': 0, 'net_profit_percentage': 0}

@@ -7,7 +7,7 @@ import json
 from nezuko.services import auth as authenticator
 from nezuko.services.multiprocessing import process_manager
 from nezuko.services.web import OptimizationRequestJson, CancelRequestJson, UpdateOptimizationSessionStateRequestJson, UpdateOptimizationSessionStatusRequestJson, TerminateOptimizationRequestJson, UpdateOptimizationSessionNotesRequestJson, GetOptimizationSessionsRequestJson
-from nezuko import helpers as jh
+from nezuko import helpers as nh
 from nezuko.models.OptimizationSession import get_optimization_sessions as get_sessions, update_optimization_session_state, update_optimization_session_status, delete_optimization_session, reset_optimization_session, update_optimization_session_notes, purge_optimization_sessions, get_running_optimization_session_id
 from nezuko.services.transformers import get_optimization_session, get_optimization_session_for_load_more
 from nezuko.models.OptimizationSession import get_optimization_session_by_id as get_optimization_session_by_id_from_db
@@ -25,10 +25,10 @@ async def optimization(request_json: OptimizationRequestJson, authorization: Opt
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     # Check Python version before imports
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         return JSONResponse({
             'error': 'Optimization is not supported on Python 3.13',
             'message': 'The Ray library used for optimization does not support Python 3.13 yet. Please use Python 3.12 or lower.'
@@ -42,7 +42,7 @@ async def optimization(request_json: OptimizationRequestJson, authorization: Opt
         }, status_code=400)
 
     # Generate unique session ID if not provided
-    session_id = request_json.id or jh.generate_unique_id()
+    session_id = request_json.id or nh.generate_unique_id()
 
     # Check if session already exists
     existing_session = get_optimization_session_by_id_from_db(session_id)
@@ -83,10 +83,10 @@ async def rerun_optimization(request_json: OptimizationRequestJson, authorizatio
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     # Check Python version before imports
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         return JSONResponse({
             'error': 'Optimization is not supported on Python 3.13',
             'message': 'The Ray library used for optimization does not support Python 3.13 yet. Please use Python 3.12 or lower.'
@@ -241,10 +241,10 @@ async def resume_optimization(request_json: OptimizationRequestJson, authorizati
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     # Check Python version before imports
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         return JSONResponse({
             'error': 'Optimization is not supported on Python 3.13',
             'message': 'The Ray library used for optimization does not support Python 3.13 yet. Please use Python 3.12 or lower.'

@@ -16,14 +16,14 @@ def vwap(
 
     :return: float | np.ndarray
     """
-    # Check if nezuko_rust is available
+    # Check if jesse_rust is available
     try:
-        import nezuko_rust
+        import jesse_rust
         
         candles = slice_candles(candles, sequential)
         
         # Use the Rust implementation with anchoring support
-        result = nezuko_rust.vwap(candles, source_type, anchor, sequential)
+        result = jesse_rust.vwap(candles, source_type, anchor, sequential)
         
         if sequential:
             return result

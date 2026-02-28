@@ -1,5 +1,5 @@
 from nezuko.models.Candle import Candle
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from typing import List
 import numpy as np
 import arrow
@@ -83,7 +83,7 @@ def store_candles_into_db(exchange: str, symbol: str, timeframe: str, candles: n
     candles_list = []
     for candle in candles:
         d = {
-            'id': jh.generate_unique_id(),
+            'id': nh.generate_unique_id(),
             'symbol': symbol,
             'exchange': exchange,
             'timestamp': candle[0],
@@ -111,7 +111,7 @@ def store_candles_into_db(exchange: str, symbol: str, timeframe: str, candles: n
 
 def store_candle_into_db(exchange: str, symbol: str, timeframe: str, candle: np.ndarray, on_conflict='ignore') -> None:
     d = {
-        'id': jh.generate_unique_id(),
+        'id': nh.generate_unique_id(),
         'exchange': exchange,
         'symbol': symbol,
         'timeframe': timeframe,

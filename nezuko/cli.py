@@ -4,7 +4,7 @@ import click
 import pkg_resources
 import uvicorn
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.multiprocessing import process_manager
 from nezuko.services.web import fastapi_app
 
@@ -26,7 +26,7 @@ def install_live(strict: bool) -> None:
     """Install and configure the live trading plugin."""
     from nezuko.services.installer import install
 
-    install(is_live_plugin_already_installed=jh.has_live_trade_plugin(), strict=strict)
+    install(is_live_plugin_already_installed=nh.has_live_trade_plugin(), strict=strict)
 
 
 @cli.command()
@@ -47,7 +47,7 @@ def run() -> None:
     print(f"Main Framework Version: {version}")
 
     # Check if nezuko-live is installed and display its version
-    if jh.has_live_trade_plugin():
+    if nh.has_live_trade_plugin():
         try:
             from nezuko_live.version import __version__ as live_version
 
@@ -55,7 +55,7 @@ def run() -> None:
         except ImportError:
             pass
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     print("")
 
@@ -77,7 +77,7 @@ def run() -> None:
 
         install_lsp_server()
     except Exception as e:
-        print(jh.color(f"Error installing Python Language Server: {str(e)}", "red"))
+        print(nh.color(f"Error installing Python Language Server: {str(e)}", "red"))
         pass
 
     # read port from .env file, if not found, use default
@@ -86,12 +86,12 @@ def run() -> None:
     if "APP_PORT" in ENV_VALUES:
         port = int(ENV_VALUES["APP_PORT"])
     else:
-        port = 9000
+        port = 9900
 
     if "APP_HOST" in ENV_VALUES:
         host = ENV_VALUES["APP_HOST"]
     else:
-        host = "0.0.0.0"
+        host = "127.0.0.1"
 
     # run the lsp server
     try:
@@ -99,7 +99,7 @@ def run() -> None:
 
         run_lsp_server()
     except Exception as e:
-        print(jh.color(f"Error running Python Language Server: {str(e)}", "red"))
+        print(nh.color(f"Error running Python Language Server: {str(e)}", "red"))
         pass
 
     # run the main application

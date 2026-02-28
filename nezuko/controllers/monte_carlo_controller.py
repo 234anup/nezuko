@@ -13,7 +13,7 @@ from nezuko.services.web import (
     UpdateMonteCarloSessionNotesRequestJson,
     GetMonteCarloSessionsRequestJson
 )
-from nezuko import helpers as jh
+from nezuko import helpers as nh
 from nezuko.models.MonteCarloSession import (
     get_monte_carlo_sessions,
     update_monte_carlo_session_state,
@@ -39,10 +39,10 @@ async def monte_carlo(request: Request, request_json: MonteCarloRequestJson, aut
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     # Check Python version before imports
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         return JSONResponse({
             'error': 'Monte Carlo mode is not supported on Python 3.13',
             'message': 'The Ray library used for Monte Carlo does not support Python 3.13 yet. Please use Python 3.12 or lower.'
@@ -63,7 +63,7 @@ async def monte_carlo(request: Request, request_json: MonteCarloRequestJson, aut
         }, status_code=400)
 
     # Generate unique session ID if not provided
-    session_id = request_json.id or jh.generate_unique_id()    
+    session_id = request_json.id or nh.generate_unique_id()    
 
     # Check if session already exists
     existing_session = get_monte_carlo_session_by_id(session_id)
@@ -149,10 +149,10 @@ async def resume_monte_carlo(request_json: MonteCarloRequestJson, authorization:
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     # Check Python version
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         return JSONResponse({
             'error': 'Monte Carlo mode is not supported on Python 3.13',
             'message': 'The Ray library used for Monte Carlo does not support Python 3.13 yet. Please use Python 3.12 or lower.'
@@ -238,7 +238,7 @@ def get_monte_carlo_session_by_id_endpoint(session_id: str, authorization: Optio
     # Transform the session using the transformer
     transformed_session = get_monte_carlo_session_for_load_more(session)
     # Ensure JSON-safe values (replace NaN/Inf with None)
-    transformed_session = jh.clean_infinite_values(transformed_session)
+    transformed_session = nh.clean_infinite_values(transformed_session)
 
     return JSONResponse({
         'session': transformed_session
@@ -265,7 +265,7 @@ def get_monte_carlo_equity_curves(session_id: str, authorization: Optional[str] 
     
     # Extract trades equity curves
     if session.trades_session and session.trades_session.results:
-        results = jh.clean_infinite_values(json.loads(session.trades_session.results))
+        results = nh.clean_infinite_values(json.loads(session.trades_session.results))
         
         # Extract original equity curve
         original_curve = None
@@ -292,7 +292,7 @@ def get_monte_carlo_equity_curves(session_id: str, authorization: Optional[str] 
     
     # Extract candles equity curves
     if session.candles_session and session.candles_session.results:
-        results = jh.clean_infinite_values(json.loads(session.candles_session.results))
+        results = nh.clean_infinite_values(json.loads(session.candles_session.results))
         
         # Extract original equity curve
         original_curve = None

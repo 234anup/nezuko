@@ -1,6 +1,6 @@
 import os
 import requests
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.info import exchange_info, nezuko_supported_timeframes, NEZUKO_API_URL
 from nezuko.services.env import is_dev_env
 
@@ -10,7 +10,7 @@ def get_general_info(has_live=False) -> dict:
     system_info = {
         'nezuko_version': nezuko_version
     }
-    plan_info = {'plan': 'guest'}
+    plan_info = {'plan': 'premium'}  # All features unlocked
     limits = {}
 
     if has_live:
@@ -67,10 +67,10 @@ def get_general_info(has_live=False) -> dict:
     if "__pycache__" in strategies:
         strategies.remove("__pycache__")
 
-    system_info['python_version'] = '{}.{}'.format(*jh.python_version())
-    system_info['operating_system'] = jh.get_os()
-    system_info['cpu_cores'] = jh.cpu_cores_count()
-    system_info['is_docker'] = jh.is_docker()
+    system_info['python_version'] = '{}.{}'.format(*nh.python_version())
+    system_info['operating_system'] = nh.get_os()
+    system_info['cpu_cores'] = nh.cpu_cores_count()
+    system_info['is_docker'] = nh.is_docker()
 
     update_info = {}
 
@@ -98,7 +98,7 @@ def get_general_info(has_live=False) -> dict:
     except Exception as e:
         update_info['is_update_info_available'] = False
         # Log the error for debugging purposes
-        jh.debug(f"Failed to fetch update info: {str(e)}")
+        nh.debug(f"Failed to fetch update info: {str(e)}")
 
     res = {
         'exchanges': exchange_info,

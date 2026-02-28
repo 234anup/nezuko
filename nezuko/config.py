@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.utils import get_exchange_type
 from nezuko.enums import exchanges
 from nezuko.info import exchange_info
@@ -117,7 +117,7 @@ def set_config(conf: dict) -> None:
     global config
 
     # optimization mode only
-    if jh.is_optimizing():
+    if nh.is_optimizing():
         # objective function
         if 'objective_function' in conf:
             config['env']['optimization']['objective_function'] = conf['objective_function']
@@ -130,14 +130,14 @@ def set_config(conf: dict) -> None:
             config['env']['optimization']['best_candidates_count'] = int(conf['best_candidates_count'])
 
     # backtest and live
-    if jh.is_backtesting() or jh.is_live():
+    if nh.is_backtesting() or nh.is_live():
         # warm_up_candles
         config['env']['data']['warmup_candles_num'] = int(conf['warm_up_candles'])
         # logs
         config['env']['logging'] = conf['logging']
         # exchanges
         for key, e in conf['exchanges'].items():
-            if not jh.is_live() and e['type']:
+            if not nh.is_live() and e['type']:
                 exchange_type = e['type']
             else:
                 exchange_type = get_exchange_type(e['name'])
@@ -153,7 +153,7 @@ def set_config(conf: dict) -> None:
                 config['env']['exchanges'][e['name']]['futures_leverage_mode'] = e.get('futures_leverage_mode', 'cross')
 
     # live mode only
-    if jh.is_live():
+    if nh.is_live():
         config['env']['notifications'] = conf['notifications']
         config['env']['data']['persistency'] = conf['persistency']
         config['env']['data']['generate_candles_from_1m'] = conf['generate_candles_from_1m']

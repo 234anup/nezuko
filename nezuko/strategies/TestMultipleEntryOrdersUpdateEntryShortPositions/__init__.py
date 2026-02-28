@@ -1,6 +1,6 @@
 from nezuko.strategies import Strategy
 from pprint import pprint
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 class TestMultipleEntryOrdersUpdateEntryShortPositions(Strategy):

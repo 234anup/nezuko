@@ -1,11 +1,11 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import nezuko.modes.import_candles_mode as importer
 from tests.data import test_candles_0
 
 test_object_candles = []
 for c in test_candles_0:
     test_object_candles.append({
-        'id': jh.generate_unique_id(),
+        'id': nh.generate_unique_id(),
         'symbol': 'BTC-USD',
         'exchange': 'Sandbox',
         'timestamp': c[0],

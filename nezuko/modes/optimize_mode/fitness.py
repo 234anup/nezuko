@@ -1,6 +1,6 @@
 import sys
 from math import log10
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.research.backtest import _isolated_backtest as isolated_backtest
 from nezuko.services import logger
 import numpy as np
@@ -16,7 +16,7 @@ def _formatted_inputs_for_isolated_backtest(user_config, routes):
         'futures_leverage': user_config['exchange']['futures_leverage'],
         'futures_leverage_mode': user_config['exchange']['futures_leverage_mode'],
         'exchange': routes[0]['exchange'],
-        'warm_up_candles': jh.get_config('env.data.warmup_candles_num')
+        'warm_up_candles': nh.get_config('env.data.warmup_candles_num')
     }
 
 
@@ -46,30 +46,30 @@ def get_fitness(
         if training_metrics['total'] > 5:
             total_effect_rate = log10(training_metrics['total']) / log10(optimal_total)
             total_effect_rate = min(total_effect_rate, 1)
-            objective_function_config = jh.get_config('env.optimization.objective_function', 'sharpe')
+            objective_function_config = nh.get_config('env.optimization.objective_function', 'sharpe')
             
             # Get the ratio based on objective function
             if objective_function_config == 'sharpe':
                 ratio = training_metrics['sharpe_ratio']
-                ratio_normalized = jh.normalize(ratio, -.5, 5)
+                ratio_normalized = nh.normalize(ratio, -.5, 5)
             elif objective_function_config == 'calmar':
                 ratio = training_metrics['calmar_ratio']
-                ratio_normalized = jh.normalize(ratio, -.5, 30)
+                ratio_normalized = nh.normalize(ratio, -.5, 30)
             elif objective_function_config == 'sortino':
                 ratio = training_metrics['sortino_ratio']
-                ratio_normalized = jh.normalize(ratio, -.5, 15)
+                ratio_normalized = nh.normalize(ratio, -.5, 15)
             elif objective_function_config == 'omega':
                 ratio = training_metrics['omega_ratio']
-                ratio_normalized = jh.normalize(ratio, -.5, 5)
+                ratio_normalized = nh.normalize(ratio, -.5, 5)
             elif objective_function_config == 'serenity':
                 ratio = training_metrics['serenity_index']
-                ratio_normalized = jh.normalize(ratio, -.5, 15)
+                ratio_normalized = nh.normalize(ratio, -.5, 15)
             elif objective_function_config == 'smart sharpe':
                 ratio = training_metrics['smart_sharpe']
-                ratio_normalized = jh.normalize(ratio, -.5, 5)
+                ratio_normalized = nh.normalize(ratio, -.5, 5)
             elif objective_function_config == 'smart sortino':
                 ratio = training_metrics['smart_sortino']
-                ratio_normalized = jh.normalize(ratio, -.5, 15)
+                ratio_normalized = nh.normalize(ratio, -.5, 15)
             else:
                 raise ValueError(
                     f'The entered ratio configuration `{objective_function_config}` for the optimization is unknown. '

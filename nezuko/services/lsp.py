@@ -5,10 +5,10 @@ import shutil
 import tarfile
 import zipfile
 import tempfile
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 #Global variable to store the LSP default port
-LSP_DEFAULT_PORT = 9001
+LSP_DEFAULT_PORT = 9902
 
 # Global variable to store/track the lsp process
 LSP_PROCESS = None
@@ -151,7 +151,7 @@ def install_lsp_server() -> None:
                 # Re-install the Python Language Server
                 return install_lsp_server()
         except Exception as e:
-            print(jh.color(f"Error checking for LSP update: {str(e)}", 'yellow'))
+            print(nh.color(f"Error checking for LSP update: {str(e)}", 'yellow'))
             pass
      
     #Normal installation process
@@ -165,7 +165,7 @@ def install_lsp_server() -> None:
     
     # Skip if already exists 
     if os.path.exists(target_dir) and os.path.exists(start_script):
-        if jh.is_debuggable('lsp_installer'):
+        if nh.is_debuggable('lsp_installer'):
             print(f"Python Language Server already exists at {target_dir}")
         return
     
@@ -253,7 +253,7 @@ def install_lsp_server() -> None:
             lsp_version = release_data.get('tag_name', '').lstrip('v')
             _save_lsp_version(lsp_version)
             
-            print(jh.color("✓ Python Language Server installed successfully", 'green'))
+            print(nh.color("✓ Python Language Server installed successfully", 'green'))
     
     except requests.RequestException as e:
         raise Exception(f"Failed to download LSP server: {str(e)}")
@@ -268,7 +268,7 @@ def run_lsp_server():
     global LSP_PROCESS
     
     if LSP_PROCESS:
-        print(jh.color("Python Language Server is already running", 'yellow'))
+        print(nh.color("Python Language Server is already running", 'yellow'))
         return
     
     from nezuko import NEZUKO_DIR
@@ -294,7 +294,7 @@ def run_lsp_server():
     if 'LSP_PORT' in ENV_VALUES:
         port = int(ENV_VALUES['LSP_PORT'])
     else:
-        print(jh.color(f"LSP_PORT is not set in the .env file. Using default port {LSP_DEFAULT_PORT}", 'yellow'))
+        print(nh.color(f"LSP_PORT is not set in the .env file. Using default port {LSP_DEFAULT_PORT}", 'yellow'))
         port = LSP_DEFAULT_PORT
         
     # Get the workspace root (Nezuko Bot root) (e.g., /home/king/nezuko/nezuko-ai-nezuko-bot)
@@ -340,17 +340,17 @@ def terminate_lsp_server():
     global LSP_PROCESS
     if LSP_PROCESS:
         try:
-            print(jh.color("Stopping Python Language Server...", 'yellow'))
+            print(nh.color("Stopping Python Language Server...", 'yellow'))
             LSP_PROCESS.terminate()
             LSP_PROCESS.wait(timeout=5)
-            print(jh.color("✓ Python Language Server stopped", 'green'))
+            print(nh.color("✓ Python Language Server stopped", 'green'))
         except Exception as e:
-            print(jh.color(f"⚠ Error stopping LSP: {str(e)}", 'yellow'))
+            print(nh.color(f"⚠ Error stopping LSP: {str(e)}", 'yellow'))
             try:
-                print(jh.color("Force killing Python Language Server...", 'yellow'))
+                print(nh.color("Force killing Python Language Server...", 'yellow'))
                 LSP_PROCESS.kill()  # Force kill if terminate fails
             except:
                 pass
         finally:
             LSP_PROCESS = None
-            print(jh.color("✓ Python Language Server terminated", 'green'))
+            print(nh.color("✓ Python Language Server terminated", 'green'))

@@ -6,7 +6,7 @@ from multiprocessing import cpu_count
 import optuna
 import ray
 import numpy as np
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import nezuko.services.logger as logger
 from nezuko import exceptions
 from nezuko.services.redis import sync_publish
@@ -55,7 +55,7 @@ def ray_evaluate_trial(
         )
 
         # Log the trial details if debugging is enabled
-        if jh.is_debugging():
+        if nh.is_debugging():
             logger.log_optimize_mode(f"Ray Trial {trial_number}: Score={score}, Params={hp}", session_id )
 
         return {
@@ -93,14 +93,14 @@ class Optimizer:
             cpu_cores: int,
     ) -> None:
         # Check for Python 3.13 first thing
-        if jh.python_version() == (3, 13):
+        if nh.python_version() == (3, 13):
             raise ValueError(
                 'Optimization is not supported on Python 3.13. The Ray library used for optimization does not support Python 3.13 yet. Please use Python 3.12 or lower.')
 
         self.session_id = session_id
 
         # Retrieve the target strategy and its hyperparameter configuration
-        strategy_class = jh.get_strategy_class(router.routes[0].strategy_name)
+        strategy_class = nh.get_strategy_class(router.routes[0].strategy_name)
 
         self.strategy_hp = strategy_class.hyperparameters(None)
 
@@ -115,7 +115,7 @@ class Optimizer:
         self.study_name = f"{router.routes[0].strategy_name}_optuna_ray_{self.session_id}"
 
         self.solution_len = len(self.strategy_hp)
-        self.start_time = jh.now_to_timestamp()
+        self.start_time = nh.now_to_timestamp()
         self.fast_mode = fast_mode
         self.optimal_total = optimal_total
         self.training_warmup_candles = training_warmup_candles
@@ -131,7 +131,7 @@ class Optimizer:
         self.cpu_cores = cpu_cores if cpu_cores <= available else available
 
         # Get number of trials from settings
-        self.n_trials = self.solution_len * jh.get_config('env.optimization.trials', 200)
+        self.n_trials = self.solution_len * nh.get_config('env.optimization.trials', 200)
 
         # Create a progress bar instance to update the front end about optimization progress
         self.progressbar = Progressbar(self.n_trials)
@@ -166,7 +166,7 @@ class Optimizer:
                 ray.init(num_cpus=1, ignore_reinit_error=True)
 
         # Setup a periodic termination check in case the user ends the session
-        client_id = jh.get_session_id()
+        client_id = nh.get_session_id()
         from timeloop import Timeloop
         self.tl = Timeloop()
 
@@ -341,9 +341,9 @@ class Optimizer:
 
         # Update the dashboard with general information about the progress
         general_info = {
-            'started_at': jh.timestamp_to_arrow(self.start_time).humanize(),
+            'started_at': nh.timestamp_to_arrow(self.start_time).humanize(),
             'trial': f'{self.completed_trials}/{self.n_trials}',
-            'objective_function': jh.get_config('env.optimization.objective_function', 'sharpe'),
+            'objective_function': nh.get_config('env.optimization.objective_function', 'sharpe'),
             'exchange_type': self.user_config['exchange']['type'],
             'leverage_mode': self.user_config['exchange']['futures_leverage_mode'],
             'leverage': self.user_config['exchange']['futures_leverage'],
@@ -378,13 +378,13 @@ class Optimizer:
             }
 
             # Debug log trial metrics
-            if jh.is_debugging():
-                jh.debug(f"Trial {trial_number} processed - fitness: {score}")
-                jh.debug(f"Trial {trial_number} has training metrics: {bool(training_metrics)}")
-                jh.debug(f"Trial {trial_number} has testing metrics: {bool(testing_metrics)}")
+            if nh.is_debugging():
+                nh.debug(f"Trial {trial_number} processed - fitness: {score}")
+                nh.debug(f"Trial {trial_number} has training metrics: {bool(training_metrics)}")
+                nh.debug(f"Trial {trial_number} has testing metrics: {bool(testing_metrics)}")
 
             # Get best candidates count from config
-            best_candidates_count = jh.get_config('env.optimization.best_candidates_count', 20)
+            best_candidates_count = nh.get_config('env.optimization.best_candidates_count', 20)
 
             # Insert into best_trials maintaining sorted order
             insert_idx = 0
@@ -418,7 +418,7 @@ class Optimizer:
     def _update_best_candidates(self):
         """Update the best candidates table in the dashboard"""
         # Get the objective function configuration
-        objective_function_config = jh.get_config('env.optimization.objective_function', 'sharpe').lower()
+        objective_function_config = nh.get_config('env.optimization.objective_function', 'sharpe').lower()
         mapping = {
             'sharpe': 'sharpe_ratio',
             'calmar': 'calmar_ratio',
@@ -470,17 +470,17 @@ class Optimizer:
             }
             self.objective_curve_buffer.append(data_point)
 
-            if jh.is_debugging():
-                jh.debug(f"Added trial {trial_number + 1} to objective curve buffer with metrics")
+            if nh.is_debugging():
+                nh.debug(f"Added trial {trial_number + 1} to objective curve buffer with metrics")
         else:
-            if jh.is_debugging():
-                jh.debug(f"Skipped trial {trial_number + 1} - missing metrics. Training: {bool(training_metrics)}, Testing: {bool(testing_metrics)}")
+            if nh.is_debugging():
+                nh.debug(f"Skipped trial {trial_number + 1} - missing metrics. Training: {bool(training_metrics)}, Testing: {bool(testing_metrics)}")
 
         # Publish a batch every 5 trials or when buffer reaches 10 items
         buffer_size = len(self.objective_curve_buffer)
         if buffer_size >= 10 or (buffer_size > 0 and self.completed_trials % 5 == 0):
-            if jh.is_debugging():
-                jh.debug(f"Publishing objective curve LEN: {len(self.objective_curve_buffer)}")
+            if nh.is_debugging():
+                nh.debug(f"Publishing objective curve LEN: {len(self.objective_curve_buffer)}")
             sync_publish('objective_curve', self.objective_curve_buffer)
 
             if len(self.objective_curve_buffer) > 0 and len(self.total_objective_curve_buffer) > 0:
@@ -584,16 +584,16 @@ class Optimizer:
                         if hasattr(e, 'cause') and isinstance(e.cause, RuntimeError) and 'RouteNotFound:' in str(e.cause):
                             raise e.cause
                         else:
-                            jh.debug(f'Ray task error for trial {trial_number}: {e}')
+                            nh.debug(f'Ray task error for trial {trial_number}: {e}')
                             original_exception = e.cause
                             raise
                     except Exception as e:
-                        jh.debug(f'Exception raised in the ray method for trial {trial_number}: {e}')
+                        nh.debug(f'Exception raised in the ray method for trial {trial_number}: {e}')
                         raise e
 
             # Publish any remaining data in the buffer
             if self.objective_curve_buffer:
-                jh.debug(f"Publishing remaining {len(self.objective_curve_buffer)} data points in buffer")
+                nh.debug(f"Publishing remaining {len(self.objective_curve_buffer)} data points in buffer")
                 sync_publish('objective_curve', self.objective_curve_buffer)
                 self.objective_curve_buffer = []
 

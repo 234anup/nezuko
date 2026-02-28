@@ -7,7 +7,7 @@ import arrow
 import pydash
 from timeloop import Timeloop
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.exceptions import CandleNotFoundInExchange
 from nezuko.models.Candle import Candle
 from nezuko.modes.import_candles_mode.drivers import drivers, driver_names
@@ -50,7 +50,9 @@ def run(
         status_checker.start()
 
     try:
-        start_timestamp = jh.arrow_to_timestamp(arrow.get(start_date_str, 'YYYY-MM-DD'))
+        # Strip any time component from the date string (e.g. '2024-01-01 00:00:00' -> '2024-01-01')
+        start_date_str = start_date_str.strip().split(' ')[0].split('T')[0]
+        start_timestamp = nh.arrow_to_timestamp(arrow.get(start_date_str, 'YYYY-MM-DD'))
     except:
         raise ValueError(
             f'start_date must be a string representing a date before today. ex: 2020-01-17. You entered: {start_date_str}')
@@ -63,13 +65,13 @@ def run(
         raise ValueError("Future's date is not accepted. start_date must be a string a representing date BEFORE today.")
 
     # We just call this to throw a exception in case of a symbol without dash
-    jh.quote_asset(symbol)
+    nh.quote_asset(symbol)
 
     symbol = symbol.upper()
 
     until_date = arrow.utcnow().floor('day')
     start_date = arrow.get(start_timestamp / 1000)
-    days_count = jh.date_diff_in_days(start_date, until_date)
+    days_count = nh.date_diff_in_days(start_date, until_date)
     candles_count = days_count * 1440
 
     try:
@@ -90,7 +92,7 @@ def run(
         temp_end_timestamp = temp_start_timestamp + (driver.count - 1) * 60000
 
         # to make sure it won't try to import candles from the future! LOL
-        if temp_start_timestamp > jh.now_to_timestamp():
+        if temp_start_timestamp > nh.now_to_timestamp():
             break
 
         # prevent duplicates calls to boost performance
@@ -107,7 +109,7 @@ def run(
         else:
             imported_minutes += driver.count
             # it's today's candles if temp_end_timestamp < now
-            if temp_end_timestamp > jh.now_to_timestamp():
+            if temp_end_timestamp > nh.now_to_timestamp():
                 temp_end_timestamp = arrow.utcnow().floor('minute').int_timestamp * 1000 - 60000
 
             # fetch from market
@@ -122,7 +124,7 @@ def run(
                 # if driver can't provide accurate get_starting_time()
                 if first_existing_timestamp is None:
                     raise CandleNotFoundInExchange(
-                        f'No candles exists in the market for this day: {jh.timestamp_to_time(temp_start_timestamp)[:10]} \n'
+                        f'No candles exists in the market for this day: {nh.timestamp_to_time(temp_start_timestamp)[:10]} \n'
                         'Try another start_date'
                     )
 
@@ -136,8 +138,8 @@ def run(
                         )
 
                 else:
-                    temp_start_time = jh.timestamp_to_time(temp_start_timestamp)[:10]
-                    temp_existing_time = jh.timestamp_to_time(first_existing_timestamp)[:10]
+                    temp_start_time = nh.timestamp_to_time(temp_start_timestamp)[:10]
+                    temp_existing_time = nh.timestamp_to_time(first_existing_timestamp)[:10]
                     msg = f'No candle exists in the market for {temp_start_time}. So Nezuko started importing since the first existing date which is {temp_existing_time}'
                     if running_via_dashboard:
                         sync_publish('alert', {
@@ -146,7 +148,7 @@ def run(
                         })
                     else:
                         print(msg)
-                    run(client_id, exchange, symbol, jh.timestamp_to_time(first_existing_timestamp)[:10], mode,
+                    run(client_id, exchange, symbol, nh.timestamp_to_time(first_existing_timestamp)[:10], mode,
                         running_via_dashboard, show_progressbar)
                     return
 
@@ -181,7 +183,7 @@ def run(
                     })
             
             if show_progressbar:
-                jh.clear_output()
+                nh.clear_output()
                 print(
                     f"Progress: {progressbar.current}% - {round(progressbar.estimated_remaining_seconds)} seconds remaining")
 
@@ -193,7 +195,7 @@ def run(
     imported_days = round(imported_minutes / 1440, 1)
     
     success_text = (
-        f'Successfully imported candles since "{jh.timestamp_to_date(start_timestamp)}" until today '
+        f'Successfully imported candles since "{nh.timestamp_to_date(start_timestamp)}" until today '
         f'({imported_days} days imported, {skipped_days} days already existed in the database). '
     )
 
@@ -235,7 +237,7 @@ def _get_candles_from_backup_exchange(exchange: str, backup_driver: CandleExchan
         # loop through them and set new ID and exchange
         for c in backup_candles:
             total_candles.append({
-                'id': jh.generate_unique_id(),
+                'id': nh.generate_unique_id(),
                 'exchange': exchange,
                 'symbol': symbol,
                 'timeframe': timeframe,
@@ -250,19 +252,19 @@ def _get_candles_from_backup_exchange(exchange: str, backup_driver: CandleExchan
         return total_candles
 
     # try fetching from market now
-    days_count = jh.date_diff_in_days(jh.timestamp_to_arrow(start_timestamp), jh.timestamp_to_arrow(end_timestamp))
+    days_count = nh.date_diff_in_days(nh.timestamp_to_arrow(start_timestamp), nh.timestamp_to_arrow(end_timestamp))
     # make sure it's rounded up so that we import maybe more candles, but not less
     days_count = max(days_count, 1)
     if type(days_count) is float and not days_count.is_integer():
         days_count = math.ceil(days_count)
     candles_count = days_count * 1440
-    start_date = jh.timestamp_to_arrow(start_timestamp).floor('day')
+    start_date = nh.timestamp_to_arrow(start_timestamp).floor('day')
     for _ in range(candles_count):
         temp_start_timestamp = start_date.int_timestamp * 1000
         temp_end_timestamp = temp_start_timestamp + (backup_driver.count - 1) * 60000
 
         # to make sure it won't try to import candles from the future! LOL
-        if temp_start_timestamp > jh.now_to_timestamp():
+        if temp_start_timestamp > nh.now_to_timestamp():
             break
 
         # prevent duplicates
@@ -276,7 +278,7 @@ def _get_candles_from_backup_exchange(exchange: str, backup_driver: CandleExchan
 
         if not already_exists:
             # it's today's candles if temp_end_timestamp < now
-            if temp_end_timestamp > jh.now_to_timestamp():
+            if temp_end_timestamp > nh.now_to_timestamp():
                 temp_end_timestamp = arrow.utcnow().floor('minute').int_timestamp * 1000 - 60000
 
             # fetch from market
@@ -284,7 +286,7 @@ def _get_candles_from_backup_exchange(exchange: str, backup_driver: CandleExchan
 
             if not len(candles):
                 raise CandleNotFoundInExchange(
-                    f'No candles exists in the market for this day: {jh.timestamp_to_time(temp_start_timestamp)[:10]} \n'
+                    f'No candles exists in the market for this day: {nh.timestamp_to_time(temp_start_timestamp)[:10]} \n'
                     'Try another start_date'
                 )
 
@@ -318,7 +320,7 @@ def _get_candles_from_backup_exchange(exchange: str, backup_driver: CandleExchan
         # loop through them and set new ID and exchange
         for c in backup_candles:
             total_candles.append({
-                'id': jh.generate_unique_id(),
+                'id': nh.generate_unique_id(),
                 'exchange': exchange,
                 'symbol': symbol,
                 'timeframe': timeframe,
@@ -337,7 +339,7 @@ def _fill_absent_candles(temp_candles: List[Dict[str, Union[str, Any]]], start_t
         List[Dict[str, Union[str, Any]]]:
     if not temp_candles:
         raise CandleNotFoundInExchange(
-            f'No candles exists in the market for this day: {jh.timestamp_to_time(start_timestamp)[:10]} \n'
+            f'No candles exists in the market for this day: {nh.timestamp_to_time(start_timestamp)[:10]} \n'
             'Try another start_date'
         )
 
@@ -356,7 +358,7 @@ def _fill_absent_candles(temp_candles: List[Dict[str, Union[str, Any]]], start_t
             if started:
                 last_close = candles[-1]['close']
                 candles.append({
-                    'id': jh.generate_unique_id(),
+                    'id': nh.generate_unique_id(),
                     'exchange': exchange,
                     'symbol': symbol,
                     'timeframe': '1m',
@@ -369,7 +371,7 @@ def _fill_absent_candles(temp_candles: List[Dict[str, Union[str, Any]]], start_t
                 })
             else:
                 candles.append({
-                    'id': jh.generate_unique_id(),
+                    'id': nh.generate_unique_id(),
                     'exchange': exchange,
                     'symbol': symbol,
                     'timeframe': '1m',

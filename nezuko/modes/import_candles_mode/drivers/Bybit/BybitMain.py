@@ -1,7 +1,7 @@
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.import_candles_mode.drivers.interface import CandleExchange
 from typing import Union
 from nezuko import exceptions
@@ -28,7 +28,7 @@ class BybitMain(CandleExchange):
         self.session.mount('https://', HTTPAdapter(max_retries=retries, pool_maxsize=100))
 
     def get_starting_time(self, symbol: str) -> int:
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
         payload = {
             'category': self.category,
             'symbol': dashless_symbol,
@@ -45,7 +45,7 @@ class BybitMain(CandleExchange):
         return int(data[1][0])
 
     def fetch(self, symbol: str, start_timestamp: int, timeframe: str = '1m') -> Union[list, None]:
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
         interval = timeframe_to_interval(timeframe)
         payload = {
             'category': self.category,
@@ -65,7 +65,7 @@ class BybitMain(CandleExchange):
 
         return [
             {
-                'id': jh.generate_unique_id(),
+                'id': nh.generate_unique_id(),
                 'exchange': self.name,
                 'symbol': symbol,
                 'timeframe': timeframe,
@@ -82,4 +82,4 @@ class BybitMain(CandleExchange):
         response = self.session.get(self.endpoint + '/v5/market/instruments-info?limit=1000&category=' + self.category, timeout=10)
         self.validate_response(response)
         data = response.json()['result']['list']
-        return [jh.dashy_symbol(d['symbol']) for d in data]
+        return [nh.dashy_symbol(d['symbol']) for d in data]

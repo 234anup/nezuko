@@ -1,7 +1,7 @@
 import requests
 from fastapi.responses import JSONResponse
 from nezuko.services.auth import get_access_token
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import json
 from nezuko.info import NEZUKO_API_URL
 
@@ -43,16 +43,16 @@ def report_exception(
 
         # attach exchange_log if there's any
         files = {'log_file': open(path_log, 'rb')}
-        if path_exchange_log and jh.file_exists(path_exchange_log):
+        if path_exchange_log and nh.file_exists(path_exchange_log):
             files['exchange_log'] = open(path_exchange_log, 'rb')
     else:
         files = None
 
     from nezuko.version import __version__ as nezuko_version
     info = {
-        'os': jh.get_os(),
-        'python_version': '{}.{}'.format(*jh.python_version()),
-        'is_docker': jh.is_docker(),
+        'os': nh.get_os(),
+        'python_version': '{}.{}'.format(*nh.python_version()),
+        'is_docker': nh.is_docker(),
         'nezuko_version': nezuko_version
     }
     if has_live:

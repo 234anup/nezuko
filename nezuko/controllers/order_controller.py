@@ -33,9 +33,9 @@ def get_order_by_id(order_id: str, authorization: Optional[str] = Header(None)) 
         }, status_code=200)
     except Exception as e:
         import traceback
-        import nezuko.helpers as jh
-        jh.debug(f"Error fetching order {order_id}: {str(e)}")
-        jh.debug(traceback.format_exc())
+        import nezuko.helpers as nh
+        nh.debug(f"Error fetching order {order_id}: {str(e)}")
+        nh.debug(traceback.format_exc())
         return JSONResponse({
             'error': str(e)
         }, status_code=500)
@@ -71,9 +71,9 @@ def get_orders_live_history(
         }, status_code=200)
     except Exception as e:
         import traceback
-        import nezuko.helpers as jh
-        jh.debug(f"Error fetching orders history: {str(e)}")
-        jh.debug(traceback.format_exc())
+        import nezuko.helpers as nh
+        nh.debug(f"Error fetching orders history: {str(e)}")
+        nh.debug(traceback.format_exc())
         return JSONResponse({
             'error': str(e)
         }, status_code=500)

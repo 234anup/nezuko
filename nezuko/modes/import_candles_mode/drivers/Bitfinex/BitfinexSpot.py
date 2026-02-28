@@ -2,7 +2,7 @@ import requests
 import time
 from requests.exceptions import ConnectionError, RequestException
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko import exceptions
 from nezuko.modes.import_candles_mode.drivers.interface import CandleExchange
 from nezuko.enums import exchanges
@@ -32,17 +32,17 @@ class BitfinexSpot(CandleExchange):
                     raise e
                 
                 # Exponential backoff with jitter
-                delay = (self.base_delay * 2 ** attempt) + (jh.random_uniform(0, 1))
+                delay = (self.base_delay * 2 ** attempt) + (nh.random_uniform(0, 1))
                 time.sleep(delay)
 
     def get_starting_time(self, symbol: str) -> int:
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
 
         # hard-code few common symbols
         if symbol == 'BTC-USD':
-            return jh.date_to_timestamp('2015-08-01')
+            return nh.date_to_timestamp('2015-08-01')
         elif symbol == 'ETH-USD':
-            return jh.date_to_timestamp('2016-01-01')
+            return nh.date_to_timestamp('2016-01-01')
 
         payload = {
             'sort': 1,
@@ -69,7 +69,7 @@ class BitfinexSpot(CandleExchange):
     def fetch(self, symbol: str, start_timestamp: int, timeframe: str) -> list:
         # since Bitfinex API skips candles with "volume=0", we have to send end_timestamp
         # instead of limit. Therefore, we use limit number to calculate the end_timestamp
-        end_timestamp = start_timestamp + (self.count - 1) * 60000 * jh.timeframe_to_one_minutes(timeframe)
+        end_timestamp = start_timestamp + (self.count - 1) * 60000 * nh.timeframe_to_one_minutes(timeframe)
         interval = timeframe_to_interval(timeframe)
 
         payload = {
@@ -79,7 +79,7 @@ class BitfinexSpot(CandleExchange):
             'sort': 1
         }
 
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
 
         response = self._make_request(
             f"{self.endpoint}/trade:{interval}:t{dashless_symbol}/hist",
@@ -90,7 +90,7 @@ class BitfinexSpot(CandleExchange):
 
         data = response.json()
         return [{
-            'id': jh.generate_unique_id(),
+            'id': nh.generate_unique_id(),
             'exchange': self.name,
             'symbol': symbol,
             'timeframe': timeframe,
@@ -112,6 +112,6 @@ class BitfinexSpot(CandleExchange):
             # if has : like CELO:USD, remove the : and make it CELOUSD
             if ':' in symbol:
                 symbol = symbol.replace(':', '')
-            arr.append(jh.dashy_symbol(symbol))
+            arr.append(nh.dashy_symbol(symbol))
 
         return arr

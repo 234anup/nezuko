@@ -1,7 +1,7 @@
 import numpy as np
 from typing import Union, Tuple
 from nezuko import factories
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.candle_service import get_candles_from_db as _get_candles
 
 
@@ -15,7 +15,7 @@ def get_candles(
         caching: bool = False,
         is_for_nezuko: bool = False
 ) -> Tuple[np.ndarray, np.ndarray]:
-    if not jh.is_nezuko_project():
+    if not nh.is_nezuko_project():
         raise FileNotFoundError(
             'Invalid directory: ".env" file not found. To use Nezuko inside notebooks, create notebooks inside the root of a Nezuko project.'
         )
@@ -29,10 +29,10 @@ def store_candles(candles: np.ndarray, exchange: str, symbol: str) -> None:
     A common use case for this function is for importing candles from a CSV file so you can later use them for backtesting.
     """
     from nezuko.modes.import_candles_mode import store_candles_list as store_candles_from_list
-    import nezuko.helpers as jh
+    import nezuko.helpers as nh
 
     # check if .env file exists
-    if not jh.is_unit_testing() and not jh.is_nezuko_project():
+    if not nh.is_unit_testing() and not nh.is_nezuko_project():
         raise FileNotFoundError(
             'Invalid directory: ".env" file not found. To use Nezuko inside notebooks, create notebooks inside the root of a Nezuko project.'
         )
@@ -50,7 +50,7 @@ def store_candles(candles: np.ndarray, exchange: str, symbol: str) -> None:
         )
 
     arr = [{
-        'id': jh.generate_unique_id(),
+        'id': nh.generate_unique_id(),
         'exchange': exchange,
         'symbol': symbol,
         'timeframe': '1m',
@@ -62,7 +62,7 @@ def store_candles(candles: np.ndarray, exchange: str, symbol: str) -> None:
         'volume': c[5]
     } for c in candles]
 
-    if not jh.is_unit_testing():
+    if not nh.is_unit_testing():
         store_candles_from_list(arr)
 
 

@@ -4,7 +4,7 @@ from typing import Dict, List, Optional
 import os
 import ray
 import numpy as np
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import nezuko.services.logger as logger
 from nezuko import exceptions
 from nezuko.services.redis import sync_publish, is_process_active
@@ -47,7 +47,7 @@ class MonteCarloRunner:
         pipeline_type: Optional[str],
         pipeline_params: Optional[dict],
     ):
-        if jh.python_version() == (3, 13):
+        if nh.python_version() == (3, 13):
             raise ValueError(
                 'Monte Carlo mode is not supported on Python 3.13. The Ray library does not support Python 3.13 yet. Please use Python 3.12 or lower.')
 
@@ -70,7 +70,7 @@ class MonteCarloRunner:
         available = cpu_count()
         self.cpu_cores = cpu_cores if cpu_cores <= available else available
 
-        self.start_time = jh.now_to_timestamp()
+        self.start_time = nh.now_to_timestamp()
         
         # Create progress bar for tracking
         self.progressbar = Progressbar(num_scenarios)
@@ -89,7 +89,7 @@ class MonteCarloRunner:
                 self.ray_started_here = True
 
         # Setup periodic termination check
-        client_id = jh.get_session_id()
+        client_id = nh.get_session_id()
         from timeloop import Timeloop
         self.tl = Timeloop()
 
@@ -166,7 +166,7 @@ class MonteCarloRunner:
 
     def _publish_general_info(self):
         general_info = {
-            'started_at': jh.timestamp_to_arrow(self.start_time).humanize(),
+            'started_at': nh.timestamp_to_arrow(self.start_time).humanize(),
             'run_trades': self.run_trades,
             'run_candles': self.run_candles,
             'num_scenarios': self.num_scenarios,
@@ -342,7 +342,7 @@ class MonteCarloRunner:
         
         # Reset progressbar for this simulation
         self.progressbar = Progressbar(self.num_scenarios)
-        self.start_time = jh.now_to_timestamp()
+        self.start_time = nh.now_to_timestamp()
         last_update_time = None
         throttle_interval = 0.5  # Only publish every 0.5 seconds
         
@@ -362,7 +362,7 @@ class MonteCarloRunner:
                 
                 if should_publish:
                     # Calculate estimated remaining time
-                    elapsed = jh.now_to_timestamp() - self.start_time
+                    elapsed = nh.now_to_timestamp() - self.start_time
                     if completed_count > 0:
                         avg_time_per_scenario = elapsed / completed_count
                         remaining_scenarios = self.num_scenarios - completed_count
@@ -410,7 +410,7 @@ class MonteCarloRunner:
         logger.log_monte_carlo("Inside _run_candles_with_progress", session_id=self.session_id)
         
         # Reset start time for this simulation
-        self.start_time = jh.now_to_timestamp()
+        self.start_time = nh.now_to_timestamp()
         last_update_time = None
         throttle_interval = 0.5  # Only publish every 0.5 seconds
         
@@ -430,7 +430,7 @@ class MonteCarloRunner:
                 
                 if should_publish:
                     # Calculate estimated remaining time
-                    elapsed = jh.now_to_timestamp() - self.start_time
+                    elapsed = nh.now_to_timestamp() - self.start_time
                     if completed_count > 0:
                         avg_time_per_scenario = elapsed / completed_count
                         remaining_scenarios = self.num_scenarios - completed_count

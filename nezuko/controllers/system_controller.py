@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from nezuko.services import auth as authenticator
 from nezuko.services.web import FeedbackRequestJson, ReportExceptionRequestJson, HelpSearchRequestJson
 from nezuko.services.multiprocessing import process_manager
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 router = APIRouter(prefix="/system", tags=["System"])
 
@@ -40,7 +40,7 @@ def report_exception(json_request: ReportExceptionRequestJson,
         json_request.attach_logs,
         json_request.session_id,
         json_request.email,
-        has_live=jh.has_live_trade_plugin()
+        has_live=nh.has_live_trade_plugin()
     )
 
 
@@ -55,9 +55,9 @@ def general_info(authorization: Optional[str] = Header(None)) -> JSONResponse:
     from nezuko.services.general_info import get_general_info
 
     try:
-        data = get_general_info(has_live=jh.has_live_trade_plugin())
+        data = get_general_info(has_live=nh.has_live_trade_plugin())
     except Exception as e:
-        jh.error(str(e))
+        nh.error(str(e))
         return JSONResponse({
             'error': str(e)
         }, status_code=500)

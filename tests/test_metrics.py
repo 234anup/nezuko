@@ -53,7 +53,7 @@ def test_metrics_for_trades_without_fee():
 #     ])
 #
 #     candles = {}
-#     key = jh.key(exchanges.SANDBOX, 'ETH-USDT')
+#     key = nh.key(exchanges.SANDBOX, 'ETH-USDT')
 #     candles[key] = {
 #         'exchange': exchanges.SANDBOX,
 #         'symbol': 'ETH-USDT',

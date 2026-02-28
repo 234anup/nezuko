@@ -1,7 +1,7 @@
 from collections import namedtuple
 
 import numpy as np
-import nezuko_rust
+import jesse_rust
 from nezuko.helpers import slice_candles
 
 VI = namedtuple('VI', ['plus', 'minus'])
@@ -20,7 +20,7 @@ def vi(candles: np.ndarray, period: int = 14, sequential: bool = False) -> VI:
     candles = slice_candles(candles, sequential)
     
     # Use the Rust implementation
-    vi_plus, vi_minus = nezuko_rust.vi(candles, period, sequential)
+    vi_plus, vi_minus = jesse_rust.vi(candles, period, sequential)
     
     if sequential:
         return VI(vi_plus, vi_minus)

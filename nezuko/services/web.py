@@ -59,6 +59,14 @@ class ImportCandlesRequestJson(BaseModel):
     start_date: str
 
 
+class UploadCandlesRequestJson(BaseModel):
+    exchange: str
+    symbol: str
+    timeframe: str = '1m'
+    csv_content: str
+    on_conflict: str = 'ignore'  # 'ignore', 'replace', or 'error'
+
+
 class ExchangeSupportedSymbolsRequestJson(BaseModel):
     exchange: str
 

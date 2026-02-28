@@ -1,5 +1,5 @@
 from nezuko.strategies import Strategy
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 # test_is_smart_enough_to_open_positions_via_market_orders

@@ -1,5 +1,5 @@
 from playhouse.postgres_ext import PostgresqlExtDatabase
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.env import ENV_VALUES
 
 
@@ -24,7 +24,7 @@ class Database:
             self.db = None
 
     def open_connection(self) -> None:
-        if not jh.is_nezuko_project() or jh.is_unit_testing():
+        if not nh.is_nezuko_project() or nh.is_unit_testing():
             return
 
         # if it's not None, then we already have a connection

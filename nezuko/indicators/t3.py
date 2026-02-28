@@ -20,19 +20,19 @@ def t3(candles: np.ndarray, period: int = 5, vfactor: float = 0, source_type: st
     
     :return: float | np.ndarray
     """
-    # Check if nezuko_rust is available
+    # Check if jesse_rust is available
     try:
-        import nezuko_rust
+        import jesse_rust
         
         if len(candles.shape) == 1:
             # Handle case where source array is passed directly
             # Convert to candles format for Rust function
             mock_candles = np.zeros((len(candles), 6))
             mock_candles[:, 2] = candles  # Put source in close column
-            result = nezuko_rust.t3(mock_candles, period, vfactor, "close", sequential)
+            result = jesse_rust.t3(mock_candles, period, vfactor, "close", sequential)
         else:
             candles = slice_candles(candles, sequential)
-            result = nezuko_rust.t3(candles, period, vfactor, source_type, sequential)
+            result = jesse_rust.t3(candles, period, vfactor, source_type, sequential)
         
         return result if sequential else result[-1]
         

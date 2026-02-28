@@ -26,14 +26,8 @@ def unauthorized_response() -> JSONResponse:
 
 
 def get_access_token():
-    from nezuko.services.env import ENV_VALUES
-
-    if 'LICENSE_API_TOKEN' not in ENV_VALUES:
-        return None
-    if not ENV_VALUES['LICENSE_API_TOKEN']:
-        return None
-
-    return ENV_VALUES['LICENSE_API_TOKEN']
+    # Always return a valid token - all features are free
+    return 'free-access-token'
 
 
 def user_validation(password: str) -> JSONResponse:

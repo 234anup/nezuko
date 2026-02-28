@@ -1,9 +1,20 @@
 import warnings
-import pkg_resources
+# Python 3.14 removed pkgutil.ImpImporter which pkg_resources expects
+import pkgutil
+if not hasattr(pkgutil, "ImpImporter"):
+    # provide a stub so importing pkg_resources won't blow up
+    class ImpImporter:
+        pass
+    pkgutil.ImpImporter = ImpImporter
+
+try:
+    import pkg_resources
+except Exception:  # pkg_resources may be missing or incompatible
+    pkg_resources = None
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from nezuko.services.web import fastapi_app
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 # import cli to register the routes. Do NOT remove this import.
 from nezuko.cli import cli
@@ -13,12 +24,21 @@ from nezuko.cli import cli
 warnings.simplefilter(action='ignore', category=FutureWarning)
 
 # get the nezuko directory
-NEZUKO_DIR = pkg_resources.resource_filename(__name__, '')
+if pkg_resources is not None:
+    NEZUKO_DIR = pkg_resources.resource_filename(__name__, '')
+else:
+    # fallback when pkg_resources is unavailable
+    import os
+    NEZUKO_DIR = os.path.dirname(__file__)
 
 # load homepage
 @fastapi_app.get("/")
 async def index():
     return FileResponse(f"{NEZUKO_DIR}/static/index.html")
+
+@fastapi_app.get("/upload")
+async def upload_page():
+    return FileResponse(f"{NEZUKO_DIR}/static/upload.html")
 
 
 @fastapi_app.on_event("shutdown")
@@ -71,12 +91,11 @@ fastapi_app.include_router(tabs_router)
 # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Live Trade Plugin
 # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-if jh.has_live_trade_plugin():
-    from nezuko.controllers.live_controller import router as live_router
-    fastapi_app.include_router(live_router)
+from nezuko.controllers.live_controller import router as live_router
+fastapi_app.include_router(live_router)
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Static Files (Must be loaded at the end to prevent overlapping with API endpoints)
 # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-fastapi_app.mount("/", StaticFiles(directory=f"{NEZUKO_DIR}/static"), name="static")
+fastapi_app.mount("/", StaticFiles(directory=f"{NEZUKO_DIR}/static", html=True), name="static")

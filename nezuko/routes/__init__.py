@@ -1,7 +1,7 @@
 import sys
 from typing import Dict, List, Any
 from nezuko.config import config
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko import exceptions
 from nezuko.models.Route import Route
 from nezuko import exceptions
@@ -42,9 +42,9 @@ class RouterClass:
 
         # check to make sure if trading more than one route, they all have the same quote
         # currency because otherwise we cannot calculate the correct performance metrics
-        first_routes_quote = jh.quote_asset(router.routes[0].symbol)
+        first_routes_quote = nh.quote_asset(router.routes[0].symbol)
         for r in router.routes:
-            if jh.quote_asset(r.symbol) != first_routes_quote:
+            if nh.quote_asset(r.symbol) != first_routes_quote:
                 raise exceptions.InvalidRoutes('All trading routes must have the same quote asset.')
 
         trading_exchanges = set()
@@ -84,10 +84,17 @@ class RouterClass:
         self.routes = []
 
         for r in routes:
+            # Support multiple key names for strategy
+            strategy = r.get("strategy") or r.get("strategy_name") or r.get("strategy_class")
+            if strategy is None:
+                raise exceptions.InvalidRoutes(
+                    'Route is missing a "strategy" field. Each route must specify a strategy.'
+                )
+
             # validate strategy that the strategy file exists (if sent as a string)
-            if isinstance(r["strategy"], str):
-                strategy_name = r["strategy"]
-                if jh.is_unit_testing():
+            if isinstance(strategy, str):
+                strategy_name = strategy
+                if nh.is_unit_testing():
                     path = sys.path[0]
                     # live plugin
                     if path.endswith('nezuko-live'):
@@ -95,17 +102,17 @@ class RouterClass:
                     # main framework
                     else:
                         strategies_dir = f'{sys.path[0]}/nezuko/strategies'
-                    exists = jh.file_exists(f"{strategies_dir}/{strategy_name}/__init__.py")
+                    exists = nh.file_exists(f"{strategies_dir}/{strategy_name}/__init__.py")
                 else:
-                    exists = jh.file_exists(f'strategies/{strategy_name}/__init__.py')
+                    exists = nh.file_exists(f'strategies/{strategy_name}/__init__.py')
             else:
                 exists = True
 
-            if not exists and isinstance(r["strategy"], str):
+            if not exists and isinstance(strategy, str):
                 raise exceptions.InvalidRoutes(
-                    f'A strategy with the name of "{r["strategy"]}" could not be found.')
+                    f'A strategy with the name of "{strategy}" could not be found.')
 
-            self.routes.append(Route(r["exchange"], r["symbol"], r["timeframe"], r["strategy"], None))
+            self.routes.append(Route(r["exchange"], r["symbol"], r["timeframe"], strategy, None))
 
     def set_data_routes(self, routes: List[Dict[str, str]]) -> None:
         self.data_routes: List[Route] = []

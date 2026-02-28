@@ -5,7 +5,7 @@ import numpy as np
 from nezuko.helpers import slice_candles
 
 # Import the high-performance Rust implementation
-from nezuko_rust import stochf as stochf_rust  # type: ignore
+from jesse_rust import stochf as stochf_rust  # type: ignore
 
 StochasticFast = namedtuple('StochasticFast', ['k', 'd'])
 

@@ -3,7 +3,7 @@ from nezuko.services import candle_service
 import numpy as np
 import pytest
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko import exceptions
 from nezuko.config import reset_config
 from nezuko.enums import exchanges, timeframes, order_types
@@ -101,7 +101,7 @@ def test_forming_candles():
     ]
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'BTC-USDT')
+    key = nh.key(exchanges.SANDBOX, 'BTC-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'BTC-USDT',
@@ -140,7 +140,7 @@ def test_is_smart_enough_to_open_positions_via_market_orders():
     ]
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'ETH-USDT')
+    key = nh.key(exchanges.SANDBOX, 'ETH-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'ETH-USDT',
@@ -181,7 +181,7 @@ def test_is_smart_enough_to_open_positions_via_stop_orders():
     ]
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'ETH-USDT')
+    key = nh.key(exchanges.SANDBOX, 'ETH-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'ETH-USDT',
@@ -241,7 +241,7 @@ def test_modifying_stop_loss_after_part_of_position_is_already_reduced_with_stop
     )
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'BTC-USDT')
+    key = nh.key(exchanges.SANDBOX, 'BTC-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'BTC-USDT',
@@ -458,7 +458,7 @@ def test_should_buy_and_execute_buy():
 
     candles = {}
     for r in routes:
-        key = jh.key(exchanges.SANDBOX, r['symbol'])
+        key = nh.key(exchanges.SANDBOX, r['symbol'])
         candles[key] = {
             'exchange': exchanges.SANDBOX,
             'symbol': r['symbol'],
@@ -501,7 +501,7 @@ def test_should_sell_and_execute_sell():
 
     candles = {}
     for r in routes:
-        key = jh.key(exchanges.SANDBOX, r['symbol'])
+        key = nh.key(exchanges.SANDBOX, r['symbol'])
         candles[key] = {
             'exchange': exchanges.SANDBOX,
             'symbol': r['symbol'],
@@ -589,7 +589,7 @@ def test_updating_stop_loss_and_take_profit_after_opening_the_position():
     ]
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'ETH-USDT')
+    key = nh.key(exchanges.SANDBOX, 'ETH-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'ETH-USDT',
@@ -700,7 +700,7 @@ def test_positions():
 
     candles = {}
     for r in routes:
-        key = jh.key(exchanges.SANDBOX, r['symbol'])
+        key = nh.key(exchanges.SANDBOX, r['symbol'])
         candles[key] = {
             'exchange': exchanges.SANDBOX,
             'symbol': r['symbol'],
@@ -722,7 +722,7 @@ def test_portfolio_value():
 
     candles = {}
     for r in routes:
-        key = jh.key(exchanges.SANDBOX, r['symbol'])
+        key = nh.key(exchanges.SANDBOX, r['symbol'])
         candles[key] = {
             'exchange': exchanges.SANDBOX,
             'symbol': r['symbol'],

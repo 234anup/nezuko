@@ -1,6 +1,6 @@
 from typing import Union
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.enums import sides
 from nezuko.exceptions import OrderNotAllowed, InvalidStrategy
 from nezuko.models.Order import Order
@@ -90,11 +90,11 @@ class Broker:
                 'Cannot submit a reduce_position order when there is no open position'
             )
 
-        side = jh.opposite_side(jh.type_to_side(self.position.type))
+        side = nh.opposite_side(nh.type_to_side(self.position.type))
 
         # MARKET order
         # if the price difference is bellow 0.01% of the current price, then we submit a market order
-        if jh.is_price_near(price, current_price):
+        if nh.is_price_near(price, current_price):
             return self.api.market_order(
                 self.exchange,
                 self.symbol,

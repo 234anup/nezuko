@@ -6,7 +6,7 @@ from nezuko.services.env import ENV_VALUES
 from nezuko.services import auth as authenticator
 from nezuko.services.multiprocessing import process_manager
 from nezuko.services.web import LoginRequestJson
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.info import NEZUKO_API2_URL
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -44,7 +44,7 @@ async def shutdown(background_tasks: BackgroundTasks, authorization: Optional[st
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    background_tasks.add_task(jh.terminate_app)
+    background_tasks.add_task(nh.terminate_app)
     return JSONResponse({'message': 'Shutting down...'})
 
 

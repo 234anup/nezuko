@@ -1,5 +1,5 @@
 import numpy as np
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from .base_candles import BaseCandlesPipeline
 
 

@@ -5,11 +5,11 @@ from typing import Union
 import numpy as np
 import pandas as pd
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.enums import timeframes
 import statsmodels.api as sm
 
-import nezuko_rust
+import jesse_rust
 
 
 def anchor_timeframe(timeframe: str) -> str:
@@ -54,10 +54,10 @@ def crossed(series1: np.ndarray, series2: Union[float, int, np.ndarray], directi
     """
 
     if sequential:
-        series1_shifted = jh.np_shift(series1, 1, np.nan)
+        series1_shifted = nh.np_shift(series1, 1, np.nan)
 
         if type(series2) is np.ndarray:
-            series2_shifted = jh.np_shift(series2, 1, np.nan)
+            series2_shifted = nh.np_shift(series2, 1, np.nan)
         else:
             series2_shifted = series2
 
@@ -205,7 +205,7 @@ def size_to_qty(position_size: float, entry_price: float, precision: int = 3, fe
     if fee_rate != 0:
         position_size *= 1 - fee_rate * 3
 
-    return jh.floor_with_precision(position_size / entry_price, precision)
+    return nh.floor_with_precision(position_size / entry_price, precision)
 
 
 def subtract_floats(float1: float, float2: float) -> float:
@@ -217,7 +217,7 @@ def subtract_floats(float1: float, float2: float) -> float:
 
     :return: float
     """
-    return nezuko_rust.subtract_floats(float1, float2)
+    return jesse_rust.subtract_floats(float1, float2)
 
 
 def sum_floats(float1: float, float2: float) -> float:
@@ -229,7 +229,7 @@ def sum_floats(float1: float, float2: float) -> float:
 
     :return: float
     """
-    return nezuko_rust.sum_floats(float1, float2)
+    return jesse_rust.sum_floats(float1, float2)
 
 
 def strictly_increasing(series: np.ndarray, lookback: int) -> bool:
@@ -271,7 +271,7 @@ def prices_to_returns(price_series: np.ndarray) -> np.ndarray:
     converts a series of asset prices to returns.
     """
     pct = np.diff(price_series) / price_series[:-1] * 100
-    return jh.same_length(price_series, pct)
+    return nh.same_length(price_series, pct)
 
 
 def z_score(series: np.ndarray) -> np.ndarray:
@@ -302,7 +302,7 @@ def dd(msg: str) -> None:
     :param msg: str
     """
     print(msg)
-    jh.terminate_app()
+    nh.terminate_app()
 
 
 def combinations_without_repeat(a: np.ndarray, n: int = 2) -> np.ndarray:
@@ -361,7 +361,7 @@ def timeframe_to_one_minutes(timeframe: str) -> int:
     try:
         return dic[timeframe]
     except KeyError:
-        all_timeframes = [timeframe for timeframe in jh.class_iter(timeframes)]
+        all_timeframes = [timeframe for timeframe in nh.class_iter(timeframes)]
         raise InvalidTimeframe(
             f'Timeframe "{timeframe}" is invalid. Supported timeframes are {", ".join(all_timeframes)}.'
         )

@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.strategies import Strategy
 
 
@@ -25,7 +25,7 @@ class TestClosedTradeAfterExitingTrade(Strategy):
 
         trade = self.trades[0]
 
-        assert jh.is_valid_uuid(trade.id) is True
+        assert nh.is_valid_uuid(trade.id) is True
         assert trade.strategy_name == 'TestClosedTradeAfterExitingTrade'
         assert trade.symbol == 'BTC-USDT'
         assert trade.exchange == 'Sandbox'

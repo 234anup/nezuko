@@ -17,7 +17,11 @@ from nezuko.modes.import_candles_mode.drivers.Gate.GateUSDTPerpetual import Gate
 from nezuko.modes.import_candles_mode.drivers.Gate.GateSpot import GateSpot
 from nezuko.modes.import_candles_mode.drivers.Hyperliquid.HyperliquidPerpetual import HyperliquidPerpetual
 from nezuko.modes.import_candles_mode.drivers.Hyperliquid.HyperliquidPerpetualTestnet import HyperliquidPerpetualTestnet
+from nezuko.modes.import_candles_mode.drivers.Dukascopy.DukascopyForex import DukascopyForex
+from nezuko.modes.import_candles_mode.drivers.Dukascopy.DukascopyCommodity import DukascopyCommodity
 
+
+from nezuko.modes.import_candles_mode.drivers.YahooFinance.YahooFinance import YahooFinanceForex, YahooFinanceCommodity
 
 drivers = {
     # Perpetual Futures
@@ -40,7 +44,13 @@ drivers = {
     exchanges.BINANCE_US_SPOT: BinanceUSSpot,
     exchanges.BYBIT_SPOT_TESTNET: BybitSpotTestnet,
     exchanges.BYBIT_SPOT: BybitSpot,
+    # Multi-Asset Markets
+    exchanges.DUKASCOPY_FOREX: DukascopyForex,
+    exchanges.DUKASCOPY_COMMODITY: DukascopyCommodity,
+    exchanges.YAHOO_FINANCE_FOREX: YahooFinanceForex,
+    exchanges.YAHOO_FINANCE_COMMODITY: YahooFinanceCommodity,
 }
 
 
 driver_names = list(drivers.keys())
+

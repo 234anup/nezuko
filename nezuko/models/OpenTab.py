@@ -1,6 +1,6 @@
 import peewee
 from nezuko.services.db import database
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 if database.is_closed():

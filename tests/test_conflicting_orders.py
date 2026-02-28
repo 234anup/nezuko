@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.config import reset_config
 from nezuko.enums import exchanges
 from nezuko.factories import candles_from_close_prices
@@ -11,7 +11,7 @@ from nezuko.testing_utils import single_route_backtest
 
 def get_btc_candles():
     return {
-        jh.key(exchanges.SANDBOX, 'BTC-USDT'): {
+        nh.key(exchanges.SANDBOX, 'BTC-USDT'): {
             'exchange': exchanges.SANDBOX,
             'symbol': 'BTC-USDT',
             'candles': candles_from_close_prices(range(1, 100)),

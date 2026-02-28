@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.config import reset_config
 from nezuko.enums import timeframes, exchanges
 from nezuko.factories import range_candles
@@ -17,7 +17,7 @@ def test_backtesting_one_route():
     config['env']['exchanges'][exchanges.SANDBOX]['type'] = 'futures'
 
     candles = {}
-    key = jh.key(exchanges.SANDBOX, 'BTC-USDT')
+    key = nh.key(exchanges.SANDBOX, 'BTC-USDT')
     candles[key] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'BTC-USDT',
@@ -74,7 +74,7 @@ def test_backtesting_three_routes():
 
     candles = {}
     for r in routes:
-        key = jh.key(exchanges.SANDBOX, r['symbol'])
+        key = nh.key(exchanges.SANDBOX, r['symbol'])
         candles[key] = {
             'exchange': exchanges.SANDBOX,
             'symbol': r['symbol'],

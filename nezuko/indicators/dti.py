@@ -3,9 +3,9 @@ from typing import Union
 import numpy as np
 from numba import njit
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.helpers import slice_candles
-import nezuko_rust as jr
+import jesse_rust as jr
 
 
 @njit(cache=True)

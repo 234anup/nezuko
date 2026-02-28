@@ -5,7 +5,7 @@ import json
 from nezuko.services import auth as authenticator
 from nezuko.services.multiprocessing import process_manager
 from nezuko.services.web import BacktestRequestJson, CancelRequestJson, UpdateBacktestSessionStateRequestJson, GetBacktestSessionsRequestJson, UpdateBacktestSessionNotesRequestJson
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.models.BacktestSession import (
     get_backtest_sessions as get_sessions,
     update_backtest_session_state,
@@ -31,7 +31,7 @@ def backtest(request_json: BacktestRequestJson, authorization: Optional[str] = H
     if not authenticator.is_valid_token(authorization):
         return authenticator.unauthorized_response()
 
-    jh.validate_cwd()
+    nh.validate_cwd()
 
     process_manager.add_task(
         run_backtest,
@@ -148,7 +148,7 @@ def get_backtest_session_by_id(session_id: str, authorization: Optional[str] = H
 
     # Transform the session using the transformer
     transformed_session = get_backtest_session_for_load_more(session)
-    transformed_session = jh.clean_infinite_values(transformed_session)
+    transformed_session = nh.clean_infinite_values(transformed_session)
 
     return JSONResponse({
         'session': transformed_session
@@ -253,7 +253,7 @@ def get_backtest_session_chart_data(session_id: str, authorization: Optional[str
             'error': f'Session with ID {session_id} not found'
         }, status_code=404)
 
-    chart_data = jh.clean_infinite_values(json.loads(session.chart_data)) if session.chart_data else None
+    chart_data = nh.clean_infinite_values(json.loads(session.chart_data)) if session.chart_data else None
 
     return JSONResponse({
         'chart_data': chart_data

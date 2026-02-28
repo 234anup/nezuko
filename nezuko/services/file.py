@@ -7,7 +7,7 @@ import arrow
 from nezuko.config import config
 from nezuko.services.tradingview import tradingview_logs
 from nezuko.store import store
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 def store_logs(export_json: bool = False, export_tradingview: bool = False, export_csv: bool = False) -> dict:
@@ -19,7 +19,7 @@ def store_logs(export_json: bool = False, export_tradingview: bool = False, expo
         }
 
     result = {}
-    file_name = jh.get_session_id()
+    file_name = nh.get_session_id()
     trades_json = {'trades': [], 'considering_timeframes': config['app']['considering_timeframes']}
     for t in store.closed_trades.trades:
         trades_json['trades'].append(t.to_json)

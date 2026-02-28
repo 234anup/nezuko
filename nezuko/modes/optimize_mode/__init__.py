@@ -1,7 +1,7 @@
 from multiprocessing import cpu_count
 from typing import Dict, List, Tuple
 import arrow
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.backtest_mode import load_candles
 from nezuko.services.validators import validate_routes
 from nezuko.store import store
@@ -26,7 +26,7 @@ def run(
         cpu_cores: int,
         state: dict,
 ) -> None:
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         raise ValueError(
             'Optimization is not supported on Python 3.13. The "Ray" library used for optimization does not support Python 3.13 yet. Please use Python 3.12 or lower.')
 
@@ -87,8 +87,8 @@ def run(
         update_optimization_session_status(session_id, 'running')
         update_optimization_session_state(session_id, state, strategy_codes)
 
-        if jh.is_debugging():
-            jh.debug(f"Resuming existing optimization session with ID: {session_id}")
+        if nh.is_debugging():
+            nh.debug(f"Resuming existing optimization session with ID: {session_id}")
     else:
         # Session doesn't exist, create a new one
         store_optimization_session(
@@ -98,8 +98,8 @@ def run(
         )
         update_optimization_session_state(session_id, state)
 
-        if jh.is_debugging():
-            jh.debug(f"Created new optimization session with ID: {session_id}")
+        if nh.is_debugging():
+            nh.debug(f"Created new optimization session with ID: {session_id}")
 
     optimizer = Optimizer(
         session_id,
@@ -122,10 +122,10 @@ def _get_training_and_testing_candles(
         testing_start_date: str,
         testing_finish_date: str
 ) -> Tuple[dict, dict, dict, dict]:
-    training_start_date_timestamp = jh.arrow_to_timestamp(arrow.get(training_start_date, 'YYYY-MM-DD'))
-    training_finish_date_timestamp = jh.arrow_to_timestamp(arrow.get(training_finish_date, 'YYYY-MM-DD'))
-    testing_start_date_timestamp = jh.arrow_to_timestamp(arrow.get(testing_start_date, 'YYYY-MM-DD'))
-    testing_finish_date_timestamp = jh.arrow_to_timestamp(arrow.get(testing_finish_date, 'YYYY-MM-DD'))
+    training_start_date_timestamp = nh.arrow_to_timestamp(arrow.get(training_start_date, 'YYYY-MM-DD'))
+    training_finish_date_timestamp = nh.arrow_to_timestamp(arrow.get(training_finish_date, 'YYYY-MM-DD'))
+    testing_start_date_timestamp = nh.arrow_to_timestamp(arrow.get(testing_start_date, 'YYYY-MM-DD'))
+    testing_finish_date_timestamp = nh.arrow_to_timestamp(arrow.get(testing_finish_date, 'YYYY-MM-DD'))
 
     # fetch training candles
     training_warmup_candles, training_candles = load_candles(training_start_date_timestamp, training_finish_date_timestamp)

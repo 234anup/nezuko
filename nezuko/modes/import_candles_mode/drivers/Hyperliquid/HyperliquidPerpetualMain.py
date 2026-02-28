@@ -1,5 +1,5 @@
 import requests
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.import_candles_mode.drivers.interface import CandleExchange
 from typing import Union
 from .hyperliquid_utils import timeframe_to_interval
@@ -14,7 +14,7 @@ class HyperliquidPerpetualMain(CandleExchange):
         self.endpoint = rest_endpoint
 
     def get_starting_time(self, symbol: str) -> int:
-        base_symbol = jh.get_base_asset(symbol)
+        base_symbol = nh.get_base_asset(symbol)
         payload = {
             'type': 'candleSnapshot',
             'req': {
@@ -35,7 +35,7 @@ class HyperliquidPerpetualMain(CandleExchange):
         return int(data[1]['t'])
 
     def fetch(self, symbol: str, start_timestamp: int, timeframe: str = '1m') -> Union[list, None]:
-        base_symbol = jh.get_base_asset(symbol)
+        base_symbol = nh.get_base_asset(symbol)
         interval = timeframe_to_interval(timeframe)
         payload = {
             'type': 'candleSnapshot',
@@ -56,7 +56,7 @@ class HyperliquidPerpetualMain(CandleExchange):
 
         return [
             {
-                'id': jh.generate_unique_id(),
+                'id': nh.generate_unique_id(),
                 'exchange': self.name,
                 'symbol': symbol,
                 'timeframe': timeframe,

@@ -2,7 +2,7 @@ import peewee
 import json
 import numpy as np
 from nezuko.services.db import database
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 def _convert_numpy_types(obj):
@@ -62,7 +62,7 @@ class MonteCarloSession(peewee.Model):
         if isinstance(s, dict) and 'form' in s and isinstance(s['form'], dict):
             for key in ['debug_mode', 'export_chart', 'export_tradingview', 'export_csv', 'export_json', 'fast_mode', 'benchmark']:
                 if key in s['form']:
-                    s['form'][key] = jh.normalize_bool(s['form'].get(key))
+                    s['form'][key] = nh.normalize_bool(s['form'].get(key))
         return s
 
     @state_json.setter
@@ -230,7 +230,7 @@ def get_monte_carlo_sessions(limit: int = 50, offset: int = 0, title_search: str
     
     # Apply date filter
     if date_filter and date_filter != 'all_time':
-        current_timestamp = jh.now_to_timestamp(True)
+        current_timestamp = nh.now_to_timestamp(True)
         
         if date_filter == '7_days':
             threshold = current_timestamp - (7 * 24 * 60 * 60 * 1000)
@@ -251,13 +251,13 @@ def store_monte_carlo_session(id: str, status: str, state: dict = None, strategy
     if isinstance(state, dict) and 'form' in state and isinstance(state['form'], dict):
         for key in ['debug_mode', 'export_chart', 'export_tradingview', 'export_csv', 'export_json', 'fast_mode', 'benchmark']:
             if key in state['form']:
-                state['form'][key] = jh.normalize_bool(state['form'].get(key))
+                state['form'][key] = nh.normalize_bool(state['form'].get(key))
     d = {
         'id': id,
         'status': status,
         'state': json.dumps(state) if state else None,
-        'created_at': jh.now_to_timestamp(True),
-        'updated_at': jh.now_to_timestamp(True)
+        'created_at': nh.now_to_timestamp(True),
+        'updated_at': nh.now_to_timestamp(True)
     }
     
     if strategy_codes is not None:
@@ -269,7 +269,7 @@ def store_monte_carlo_session(id: str, status: str, state: dict = None, strategy
 def update_monte_carlo_session_status(id: str, status: str) -> None:
     d = {
         'status': status,
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     MonteCarloSession.update(**d).where(MonteCarloSession.id == id).execute()
 
@@ -281,14 +281,14 @@ def update_monte_carlo_session_state(id: str, state: dict, strategy_codes: dict 
     if isinstance(state, dict) and 'form' in state and isinstance(state['form'], dict):
         for key in ['debug_mode', 'export_chart', 'export_tradingview', 'export_csv', 'export_json', 'fast_mode', 'benchmark']:
             if key in state['form']:
-                state['form'][key] = jh.normalize_bool(state['form'].get(key))
+                state['form'][key] = nh.normalize_bool(state['form'].get(key))
     existing = MonteCarloSession.select().where(MonteCarloSession.id == id).first()
     
     if existing:
         # Update existing session's state
         d = {
             'state': json.dumps(state),
-            'updated_at': jh.now_to_timestamp(True)
+            'updated_at': nh.now_to_timestamp(True)
         }
         if strategy_codes is not None:
             d['strategy_codes'] = json.dumps(strategy_codes)
@@ -299,8 +299,8 @@ def update_monte_carlo_session_state(id: str, state: dict, strategy_codes: dict 
             'id': id,
             'status': 'draft',
             'state': json.dumps(state),
-            'created_at': jh.now_to_timestamp(True),
-            'updated_at': jh.now_to_timestamp(True)
+            'created_at': nh.now_to_timestamp(True),
+            'updated_at': nh.now_to_timestamp(True)
         }
         MonteCarloSession.insert(**d).execute()
 
@@ -324,7 +324,7 @@ def delete_monte_carlo_session(id: str) -> bool:
 
 def update_monte_carlo_session_notes(id: str, title: str = None, description: str = None, strategy_codes: dict = None) -> None:
     d = {
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     
     if title is not None:
@@ -341,7 +341,7 @@ def update_monte_carlo_session_notes(id: str, title: str = None, description: st
 
 def purge_monte_carlo_sessions(days_old: int = None) -> int:
     try:
-        current_timestamp = jh.now_to_timestamp(True)
+        current_timestamp = nh.now_to_timestamp(True)
         
         if days_old is not None:
             days_old = int(days_old)
@@ -412,8 +412,8 @@ def store_trades_session(parent_id: str, num_scenarios: int) -> str:
         'num_scenarios': num_scenarios,
         'completed_scenarios': 0,
         'status': 'running',
-        'created_at': jh.now_to_timestamp(True),
-        'updated_at': jh.now_to_timestamp(True)
+        'created_at': nh.now_to_timestamp(True),
+        'updated_at': nh.now_to_timestamp(True)
     }
     MonteCarloTradesSession.insert(**d).execute()
     return session_id
@@ -422,7 +422,7 @@ def store_trades_session(parent_id: str, num_scenarios: int) -> str:
 def update_trades_session_progress(id: str, completed: int, results: dict = None) -> None:
     d = {
         'completed_scenarios': completed,
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     if results is not None:
         # Convert NumPy types to native Python types before JSON serialization
@@ -434,7 +434,7 @@ def update_trades_session_progress(id: str, completed: int, results: dict = None
 def update_trades_session_status(id: str, status: str) -> None:
     d = {
         'status': status,
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     MonteCarloTradesSession.update(**d).where(MonteCarloTradesSession.id == id).execute()
 
@@ -460,8 +460,8 @@ def store_candles_session(parent_id: str, num_scenarios: int, pipeline_type: str
         'status': 'running',
         'pipeline_type': pipeline_type,
         'pipeline_params': json.dumps(pipeline_params),
-        'created_at': jh.now_to_timestamp(True),
-        'updated_at': jh.now_to_timestamp(True)
+        'created_at': nh.now_to_timestamp(True),
+        'updated_at': nh.now_to_timestamp(True)
     }
     MonteCarloCandlesSession.insert(**d).execute()
     return session_id
@@ -470,7 +470,7 @@ def store_candles_session(parent_id: str, num_scenarios: int, pipeline_type: str
 def update_candles_session_progress(id: str, completed: int, results: dict = None) -> None:
     d = {
         'completed_scenarios': completed,
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     if results is not None:
         # Convert NumPy types to native Python types before JSON serialization
@@ -482,7 +482,7 @@ def update_candles_session_progress(id: str, completed: int, results: dict = Non
 def update_candles_session_status(id: str, status: str) -> None:
     d = {
         'status': status,
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     MonteCarloCandlesSession.update(**d).where(MonteCarloCandlesSession.id == id).execute()
 
@@ -493,7 +493,7 @@ def store_session_exception(session_id: str, session_type: str, exception: str, 
         'exception': exception,
         'traceback': traceback,
         'status': 'stopped',
-        'updated_at': jh.now_to_timestamp(True)
+        'updated_at': nh.now_to_timestamp(True)
     }
     
     if session_type == 'trades':
@@ -509,7 +509,7 @@ def append_session_logs(session_id: str, session_type: str, log_message: str) ->
         new_logs = current_logs + log_message + '\n'
         MonteCarloTradesSession.update(
             logs=new_logs,
-            updated_at=jh.now_to_timestamp(True)
+            updated_at=nh.now_to_timestamp(True)
         ).where(MonteCarloTradesSession.id == session_id).execute()
     elif session_type == 'candles':
         session = MonteCarloCandlesSession.get(MonteCarloCandlesSession.id == session_id)
@@ -517,7 +517,7 @@ def append_session_logs(session_id: str, session_type: str, log_message: str) ->
         new_logs = current_logs + log_message + '\n'
         MonteCarloCandlesSession.update(
             logs=new_logs,
-            updated_at=jh.now_to_timestamp(True)
+            updated_at=nh.now_to_timestamp(True)
         ).where(MonteCarloCandlesSession.id == session_id).execute()
 
 
@@ -529,11 +529,11 @@ def append_monte_carlo_session_logs(session_id: str, log_message: str) -> None:
         new_logs = current_logs + log_message + '\n'
         MonteCarloSession.update(
             logs=new_logs,
-            updated_at=jh.now_to_timestamp(True)
+            updated_at=nh.now_to_timestamp(True)
         ).where(MonteCarloSession.id == session_id).execute()
     except Exception as e:
         # Session doesn't exist yet, silently fail
-        jh.dump(f'exception: {e}')
+        nh.dump(f'exception: {e}')
         raise
         pass
 

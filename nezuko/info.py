@@ -44,7 +44,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BYBIT_USDT_PERPETUAL_TESTNET
     exchanges_enums.BYBIT_USDT_PERPETUAL_TESTNET: {
@@ -59,7 +59,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BYBIT_USDT_PERPETUAL
     exchanges_enums.BYBIT_USDC_PERPETUAL: {
@@ -74,7 +74,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BYBIT_USDC_PERPETUAL_TESTNET
     exchanges_enums.BYBIT_USDC_PERPETUAL_TESTNET: {
@@ -89,7 +89,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BYBIT_SPOT_TESTNET
     exchanges_enums.BYBIT_SPOT: {
@@ -103,7 +103,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BYBIT_SPOT_TESTNET
     exchanges_enums.BYBIT_SPOT_TESTNET: {
@@ -117,7 +117,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BITFINEX_SPOT
     exchanges_enums.BITFINEX_SPOT: {
@@ -141,7 +141,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BINANCE_SPOT
     exchanges_enums.BINANCE_SPOT: {
@@ -155,7 +155,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BINANCE_US_SPOT
     exchanges_enums.BINANCE_US_SPOT: {
@@ -169,7 +169,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BINANCE_PERPETUAL_FUTURES
     exchanges_enums.BINANCE_PERPETUAL_FUTURES: {
@@ -183,7 +183,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BINANCE_PERPETUAL_FUTURES_TESTNET
     exchanges_enums.BINANCE_PERPETUAL_FUTURES_TESTNET: {
@@ -197,7 +197,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # COINBASE_SPOT
     exchanges_enums.COINBASE_SPOT: {
@@ -211,7 +211,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     exchanges_enums.APEX_OMNI_PERPETUAL_TESTNET: {
         "name": exchanges_enums.APEX_OMNI_PERPETUAL_TESTNET,
@@ -237,7 +237,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     exchanges_enums.GATE_USDT_PERPETUAL: {
         "name": exchanges_enums.GATE_USDT_PERPETUAL,
@@ -250,7 +250,7 @@ exchange_info = {
             "backtesting": True,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     exchanges_enums.GATE_SPOT: {
         "name": exchanges_enums.GATE_SPOT,
@@ -263,7 +263,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # FTX_PERPETUAL_FUTURES
     exchanges_enums.FTX_PERPETUAL_FUTURES: {
@@ -277,7 +277,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # FTX_SPOT
     exchanges_enums.FTX_SPOT: {
@@ -291,7 +291,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # FTX_US_SPOT
     exchanges_enums.FTX_US_SPOT: {
@@ -305,7 +305,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BITGET_USDT_PERPETUAL_TESTNET
     exchanges_enums.BITGET_USDT_PERPETUAL_TESTNET: {
@@ -319,7 +319,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BITGET_USDT_PERPETUAL
     exchanges_enums.BITGET_USDT_PERPETUAL: {
@@ -333,7 +333,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # BITGET_SPOT
     exchanges_enums.BITGET_SPOT: {
@@ -347,7 +347,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # DyDx
     exchanges_enums.DYDX_PERPETUAL: {
@@ -361,7 +361,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # DyDx Testnet
     exchanges_enums.DYDX_PERPETUAL_TESTNET: {
@@ -375,7 +375,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": False,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     # HyperLiquid
     exchanges_enums.HYPERLIQUID_PERPETUAL: {
@@ -389,7 +389,7 @@ exchange_info = {
             "backtesting": False,
             "live_trading": True,
         },
-        "required_live_plan": "premium",
+        "required_live_plan": "free",
     },
     exchanges_enums.HYPERLIQUID_PERPETUAL_TESTNET: {
         "name": exchanges_enums.HYPERLIQUID_PERPETUAL_TESTNET,
@@ -401,6 +401,87 @@ exchange_info = {
         "modes": {
             "backtesting": False,
             "live_trading": True,
+        },
+        "required_live_plan": "free",
+    },
+    # ── Multi-Asset Markets ──────────────────────────────────────
+    # DUKASCOPY_FOREX
+    exchanges_enums.DUKASCOPY_FOREX: {
+        "name": exchanges_enums.DUKASCOPY_FOREX,
+        "url": "https://www.dukascopy.com",
+        "fee": 0.00002,
+        "type": "futures",
+        "settlement_currency": "USD",
+        "supported_leverage_modes": ["cross", "isolated"],
+        "supported_timeframes": [
+            timeframes.MINUTE_1, timeframes.MINUTE_5, timeframes.MINUTE_15,
+            timeframes.MINUTE_30, timeframes.HOUR_1, timeframes.HOUR_2,
+            timeframes.HOUR_4, timeframes.HOUR_6, timeframes.HOUR_12,
+            timeframes.DAY_1,
+        ],
+        "modes": {
+            "backtesting": True,
+            "live_trading": False,
+        },
+        "required_live_plan": "free",
+    },
+    # DUKASCOPY_COMMODITY
+    exchanges_enums.DUKASCOPY_COMMODITY: {
+        "name": exchanges_enums.DUKASCOPY_COMMODITY,
+        "url": "https://www.dukascopy.com",
+        "fee": 0.0003,
+        "type": "futures",
+        "settlement_currency": "USD",
+        "supported_leverage_modes": ["cross", "isolated"],
+        "supported_timeframes": [
+            timeframes.MINUTE_1, timeframes.MINUTE_5, timeframes.MINUTE_15,
+            timeframes.MINUTE_30, timeframes.HOUR_1, timeframes.HOUR_2,
+            timeframes.HOUR_4, timeframes.HOUR_6, timeframes.HOUR_12,
+            timeframes.DAY_1,
+        ],
+        "modes": {
+            "backtesting": True,
+            "live_trading": False,
+        },
+        "required_live_plan": "free",
+    },
+    # YAHOO_FINANCE_FOREX
+    exchanges_enums.YAHOO_FINANCE_FOREX: {
+        "name": exchanges_enums.YAHOO_FINANCE_FOREX,
+        "url": "https://finance.yahoo.com",
+        "fee": 0.00002,
+        "type": "futures",
+        "settlement_currency": "USD",
+        "supported_leverage_modes": ["cross", "isolated"],
+        "supported_timeframes": [
+            timeframes.MINUTE_1, timeframes.MINUTE_5, timeframes.MINUTE_15,
+            timeframes.MINUTE_30, timeframes.HOUR_1, timeframes.HOUR_2,
+            timeframes.HOUR_4, timeframes.HOUR_6, timeframes.HOUR_12,
+            timeframes.DAY_1,
+        ],
+        "modes": {
+            "backtesting": True,
+            "live_trading": False,
+        },
+        "required_live_plan": "free",
+    },
+    # YAHOO_FINANCE_COMMODITY
+    exchanges_enums.YAHOO_FINANCE_COMMODITY: {
+        "name": exchanges_enums.YAHOO_FINANCE_COMMODITY,
+        "url": "https://finance.yahoo.com",
+        "fee": 0.0003,
+        "type": "futures",
+        "settlement_currency": "USD",
+        "supported_leverage_modes": ["cross", "isolated"],
+        "supported_timeframes": [
+            timeframes.MINUTE_1, timeframes.MINUTE_5, timeframes.MINUTE_15,
+            timeframes.MINUTE_30, timeframes.HOUR_1, timeframes.HOUR_2,
+            timeframes.HOUR_4, timeframes.HOUR_6, timeframes.HOUR_12,
+            timeframes.DAY_1,
+        ],
+        "modes": {
+            "backtesting": True,
+            "live_trading": False,
         },
         "required_live_plan": "free",
     },

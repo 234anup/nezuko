@@ -5,7 +5,7 @@ from typing import List, Dict, Union, Optional
 # import joblib
 # import csv
 import numpy as np
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import nezuko.services.logger as logger
 from nezuko import exceptions
 from nezuko.enums import sides, order_submitted_via, order_types
@@ -27,7 +27,7 @@ class Strategy(ABC):
     """
 
     def __init__(self) -> None:
-        self.id = jh.generate_unique_id()
+        self.id = nh.generate_unique_id()
         self.name = None
         self.symbol = None
         self.exchange = None
@@ -139,7 +139,7 @@ class Strategy(ABC):
 
     #     try:
     #         # Debug: Check if we have data to export
-    #         jh.debug(f"Exporting ML data - Data points: {len(self._ml_data_points)}")
+    #         nh.debug(f"Exporting ML data - Data points: {len(self._ml_data_points)}")
 
     #         # Determine output directory
     #         if directory is None:
@@ -151,18 +151,18 @@ class Strategy(ABC):
     #                     directory = os.path.dirname(caller_file)
     #                 finally:
     #                     del frame
-    #                 jh.debug(f"Detected strategy directory: {directory}")
+    #                 nh.debug(f"Detected strategy directory: {directory}")
     #             except Exception as e:
-    #                 jh.debug(f"Could not determine strategy path, using cwd: {e}")
+    #                 nh.debug(f"Could not determine strategy path, using cwd: {e}")
     #                 directory = os.getcwd()
 
     #         # Create ml_data subdirectory
     #         try:
     #             ml_dir = os.path.join(directory, "ml_data")
     #             os.makedirs(ml_dir, exist_ok=True)
-    #             jh.debug(f"Using output directory: {ml_dir}")
+    #             nh.debug(f"Using output directory: {ml_dir}")
     #         except Exception as e:
-    #             jh.debug(f"Failed to create directory {ml_dir}: {e}")
+    #             nh.debug(f"Failed to create directory {ml_dir}: {e}")
     #             return False
 
     #         # Export data points
@@ -199,12 +199,12 @@ class Strategy(ABC):
 
     #                         writer.writerow(row)
 
-    #                 jh.debug(f"Exported {len(self._ml_data_points)} data points to {data_path}")
+    #                 nh.debug(f"Exported {len(self._ml_data_points)} data points to {data_path}")
     #             except Exception as e:
-    #                 jh.debug(f"Failed to export data: {e}")
+    #                 nh.debug(f"Failed to export data: {e}")
     #                 return False
 
-    #         jh.debug("ML data export completed successfully")
+    #         nh.debug("ML data export completed successfully")
     #         return True
 
     #     except Exception as e:
@@ -260,9 +260,9 @@ class Strategy(ABC):
 
     #     # Check what files actually exist
     #     existing_files = [f for f in os.listdir(strategy_dir) if not f.startswith('.')]
-    #     jh.debug(f"[ML DEBUG] Searching in directory: {strategy_dir}")
-    #     jh.debug(f"[ML DEBUG] Files found: {existing_files}")
-    #     jh.debug(f"[ML DEBUG] Looking for: svm_model.pkl, scaler.pkl")
+    #     nh.debug(f"[ML DEBUG] Searching in directory: {strategy_dir}")
+    #     nh.debug(f"[ML DEBUG] Files found: {existing_files}")
+    #     nh.debug(f"[ML DEBUG] Looking for: svm_model.pkl, scaler.pkl")
 
     #     # Verify model files exist
     #     if not os.path.exists(model_path):
@@ -505,30 +505,30 @@ class Strategy(ABC):
         # call the relevant strategy event handler:
         if effect == 'opening_position':
             txt = f"OPENED {self.position.type} position for {self.symbol}: qty: {after_qty}, entry_price: {self.position.entry_price}"
-            if jh.is_debuggable('position_opened'):
+            if nh.is_debuggable('position_opened'):
                 logger.info(txt)
-            if jh.is_live() and jh.get_config('env.notifications.events.updated_position'):
+            if nh.is_live() and nh.get_config('env.notifications.events.updated_position'):
                 notifier.notify(txt)
             self._on_open_position(order)
         elif effect == 'closing_position':
             txt = f"CLOSED Position for {self.symbol}"
-            if jh.is_debuggable('position_closed'):
+            if nh.is_debuggable('position_closed'):
                 logger.info(txt)
-            if jh.is_live() and jh.get_config('env.notifications.events.updated_position'):
+            if nh.is_live() and nh.get_config('env.notifications.events.updated_position'):
                 notifier.notify(txt)
             self._on_close_position(order)
         elif effect == 'increased_position':
             txt = f"INCREASED Position size to {after_qty}"
-            if jh.is_debuggable('position_increased'):
+            if nh.is_debuggable('position_increased'):
                 logger.info(txt)
-            if jh.is_live() and jh.get_config('env.notifications.events.updated_position'):
+            if nh.is_live() and nh.get_config('env.notifications.events.updated_position'):
                 notifier.notify(txt)
             self._on_increased_position(order)
         else:  # if effect == 'reduced_position':
             txt = f"REDUCED Position size to {after_qty}"
-            if jh.is_debuggable('position_reduced'):
+            if nh.is_debuggable('position_reduced'):
                 logger.info(txt)
-            if jh.is_live() and jh.get_config('env.notifications.events.updated_position'):
+            if nh.is_live() and nh.get_config('env.notifications.events.updated_position'):
                 notifier.notify(txt)
             self._on_reduced_position(order)
 
@@ -586,8 +586,8 @@ class Strategy(ABC):
         self._submit_buy_orders()
 
     def _submit_buy_orders(self) -> None:
-        if jh.is_livetrading():
-            price_to_compare = jh.round_price_for_live_mode(
+        if nh.is_livetrading():
+            price_to_compare = nh.round_price_for_live_mode(
                 self.price,
                 store.exchanges.get_exchange(self.exchange).vars['precisions'][self.symbol]['price_precision']
             )
@@ -596,7 +596,7 @@ class Strategy(ABC):
 
         for o in self._buy:
             # MARKET order
-            if jh.is_price_near(o[1], price_to_compare):
+            if nh.is_price_near(o[1], price_to_compare):
                 self.broker.buy_at_market(o[0])
             # STOP order
             elif o[1] > price_to_compare:
@@ -608,8 +608,8 @@ class Strategy(ABC):
                 raise ValueError(f'Invalid order price: o[1]:{o[1]}, self.price:{self.price}')
 
     def _submit_sell_orders(self) -> None:
-        if jh.is_livetrading():
-            price_to_compare = jh.round_price_for_live_mode(
+        if nh.is_livetrading():
+            price_to_compare = nh.round_price_for_live_mode(
                 self.price,
                 store.exchanges.get_exchange(self.exchange).vars['precisions'][self.symbol]['price_precision']
             )
@@ -618,7 +618,7 @@ class Strategy(ABC):
 
         for o in self._sell:
             # MARKET order
-            if jh.is_price_near(o[1], price_to_compare):
+            if nh.is_price_near(o[1], price_to_compare):
                 self.broker.sell_at_market(o[0])
             # STOP order
             elif o[1] < price_to_compare:
@@ -769,7 +769,7 @@ class Strategy(ABC):
 
         self.on_cancel()
 
-        if not jh.is_unit_testing() and not jh.is_live():
+        if not nh.is_unit_testing() and not nh.is_live():
             store.orders.storage[f'{self.exchange}-{self.symbol}'].clear()
 
     def _reset(self) -> None:
@@ -988,7 +988,7 @@ class Strategy(ABC):
 
         self._wait_until_executing_orders_are_fully_handled()
 
-        if jh.is_live() and jh.is_debuggable('strategy_execution'):
+        if nh.is_live() and nh.is_debuggable('strategy_execution'):
             logger.info(f'Executing  {self.name}-{self.exchange}-{self.symbol}-{self.timeframe}')
 
         # should cancel entry?
@@ -996,7 +996,7 @@ class Strategy(ABC):
             self._execute_cancel()
 
             # make sure order cancellation response is received via WS
-            if jh.is_live():
+            if nh.is_live():
                 # sleep a little until cancel is received via WS
                 sleep(0.1)
                 # just in case, sleep some more if necessary
@@ -1018,11 +1018,11 @@ class Strategy(ABC):
             self._update_position()
 
             # sleep for 1 second if a MARKET order has been submitted but not executed yet (live trading only)
-            if jh.is_livetrading():
+            if nh.is_livetrading():
                 waiting_counter = 0
                 waiting_seconds = 1
                 while self._have_any_pending_market_exit_orders():
-                    if jh.is_debugging():
+                    if nh.is_debugging():
                         logger.info(f'Waiting {waiting_seconds} second for pending market exit orders to be handled...')
                     waiting_counter += 1
                     if waiting_counter > 22:
@@ -1066,7 +1066,7 @@ class Strategy(ABC):
         """
         Simulate market order execution in backtest mode
         """
-        if jh.is_backtesting() or jh.is_unit_testing() or jh.is_paper_trading():
+        if nh.is_backtesting() or nh.is_unit_testing() or nh.is_paper_trading():
             if not store.orders.to_execute:
                 return
 
@@ -1074,7 +1074,7 @@ class Strategy(ABC):
                 order_service.execute_order(o)
                 
                 # Update order in database for paper trading
-                if jh.is_paper_trading():
+                if nh.is_paper_trading():
                     order_repository.store_or_update(o)
 
             store.orders.to_execute = []
@@ -1255,7 +1255,7 @@ class Strategy(ABC):
         This block will not execute in live use as a live
         Nezuko is never ending.
         """
-        if not jh.should_execute_silently() or jh.is_debugging():
+        if not nh.should_execute_silently() or nh.is_debugging():
             logger.info(f"Terminating {self.symbol}...")
 
         self.before_terminate()
@@ -1263,13 +1263,13 @@ class Strategy(ABC):
         self._detect_and_handle_entry_and_exit_modifications()
 
         # fake execution of market orders in backtest simulation
-        if not jh.is_live():
+        if not nh.is_live():
             if store.orders.to_execute:
                 for o in store.orders.to_execute:
                     order_service.execute_order(o)
                 store.orders.to_execute = []
 
-        if jh.is_live():
+        if nh.is_live():
             self.terminate()
             return
 
@@ -1498,9 +1498,9 @@ class Strategy(ABC):
 
         # validate that the price (second column) is not less or equal to zero
         if arr[:, 1].min() <= 0:
-            raise exceptions.InvalidStrategy(f'Order price must be greater than zero: \nSubmitted order: {var}\nCurrent price: {self.price}\nCurrent time: {jh.timestamp_to_time(self.time)}')
+            raise exceptions.InvalidStrategy(f'Order price must be greater than zero: \nSubmitted order: {var}\nCurrent price: {self.price}\nCurrent time: {nh.timestamp_to_time(self.time)}')
 
-        if jh.is_livetrading() and round_for_live_mode:
+        if nh.is_livetrading() and round_for_live_mode:
             # in livetrade mode, we'll need them rounded
             current_exchange = store.exchanges.get_exchange(self.exchange)
 
@@ -1511,8 +1511,8 @@ class Strategy(ABC):
             price_precision = current_exchange.vars['precisions'][self.symbol]['price_precision']
             qty_precision = current_exchange.vars['precisions'][self.symbol]['qty_precision']
 
-            prices = jh.round_price_for_live_mode(arr[:, 1], price_precision)
-            qtys = jh.round_qty_for_live_mode(arr[:, 0], qty_precision)
+            prices = nh.round_price_for_live_mode(arr[:, 1], price_precision)
+            qtys = nh.round_qty_for_live_mode(arr[:, 0], qty_precision)
 
             arr[:, 0] = qtys
             arr[:, 1] = prices
@@ -1627,9 +1627,9 @@ class Strategy(ABC):
         msg = str(msg)
 
         if log_type == 'info':
-            logger.info(msg, send_notification=jh.is_live() and send_notification, webhook=webhook)
+            logger.info(msg, send_notification=nh.is_live() and send_notification, webhook=webhook)
         elif log_type == 'error':
-            logger.error(msg, send_notification=jh.is_live() and send_notification)
+            logger.error(msg, send_notification=nh.is_live() and send_notification)
         else:
             raise ValueError(f'log_type should be either "info" or "error". You passed {log_type}')
 
@@ -1719,23 +1719,23 @@ class Strategy(ABC):
 
     @property
     def is_backtesting(self) -> bool:
-        return jh.is_backtesting()
+        return nh.is_backtesting()
 
     @property
     def is_livetrading(self) -> bool:
-        return jh.is_livetrading()
+        return nh.is_livetrading()
 
     @property
     def is_papertrading(self) -> bool:
-        return jh.is_paper_trading()
+        return nh.is_paper_trading()
 
     @property
     def is_live(self) -> bool:
-        return jh.is_live()
+        return nh.is_live()
 
     @property
     def min_qty(self) -> float:
-        if not jh.is_live():
+        if not nh.is_live():
             raise ValueError('self.min_qty is only available in live modes')
 
         try:

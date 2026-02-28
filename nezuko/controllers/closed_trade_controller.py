@@ -90,9 +90,9 @@ def get_trades_live_history(
         }, status_code=200)
     except Exception as e:
         import traceback
-        import nezuko.helpers as jh
-        jh.debug(f"Error fetching trades history: {str(e)}")
-        jh.debug(traceback.format_exc())
+        import nezuko.helpers as nh
+        nh.debug(f"Error fetching trades history: {str(e)}")
+        nh.debug(traceback.format_exc())
         return JSONResponse({
             'error': str(e)
         }, status_code=500)

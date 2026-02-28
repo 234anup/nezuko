@@ -6,7 +6,7 @@ from nezuko.modes.backtest_mode import simulator
 from nezuko.config import config as nezuko_config, reset_config, set_config
 from nezuko.routes import router
 from nezuko.store import store
-import nezuko.helpers as jh 
+import nezuko.helpers as nh 
 
 
 def backtest(
@@ -137,7 +137,7 @@ def _isolated_backtest(
     # if warmup_candles is passed, use it
     if warmup_candles:
         for c in nezuko_config['app']['considering_candles']:
-            key = jh.key(c[0], c[1])
+            key = nh.key(c[0], c[1])
             # inject warm-up candles
             candle_service.inject_warmup_candles_to_store(
                 warmup_candles_dict[key]['candles'],

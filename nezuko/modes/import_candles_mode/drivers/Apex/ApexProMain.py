@@ -1,5 +1,5 @@
 import requests
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.import_candles_mode.drivers.interface import CandleExchange
 from typing import Union
 from nezuko import exceptions
@@ -15,7 +15,7 @@ class ApexProMain(CandleExchange):
         self.endpoint = rest_endpoint
 
     def get_starting_time(self, symbol: str) -> int:
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
         payload = {
             'symbol': dashless_symbol,
             'interval': 'W',
@@ -38,7 +38,7 @@ class ApexProMain(CandleExchange):
         return int(data[1]['t'])
 
     def fetch(self, symbol: str, start_timestamp: int, timeframe: str = '1m') -> Union[list, None]:
-        dashless_symbol = jh.dashless_symbol(symbol)
+        dashless_symbol = nh.dashless_symbol(symbol)
         interval = timeframe_to_interval(timeframe)
 
         payload = {
@@ -60,7 +60,7 @@ class ApexProMain(CandleExchange):
 
         return [
             {
-                'id': jh.generate_unique_id(),
+                'id': nh.generate_unique_id(),
                 'exchange': self.name,
                 'symbol': symbol,
                 'timeframe': timeframe,

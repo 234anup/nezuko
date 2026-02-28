@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Market Data — Nezuko</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg-primary: #0f1117;
+            --bg-secondary: #161920;
+            --bg-card: #1a1d27;
+            --bg-elevated: #1e2230;
+            --border: #2a2e3d;
+            --border-hover: #3a3f52;
+            --text-primary: #e8eaf0;
+            --text-secondary: #8b8fa3;
+            --text-muted: #5a5e72;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --success: #34d399;
+            --success-bg: rgba(52, 211, 153, 0.1);
+            --warning: #fbbf24;
+            --warning-bg: rgba(251, 191, 36, 0.1);
+            --error: #f87171;
+            --error-bg: rgba(248, 113, 113, 0.1);
+            --gradient-start: #6366f1;
+            --gradient-end: #a855f7;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Layout */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .header-left a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+        
+        .header-left a:hover { color: var(--accent-hover); }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: var(--accent-glow);
+            color: var(--accent-hover);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        
+        /* Steps indicator */
+        .steps {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+        
+        .step.active {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            color: var(--text-primary);
+        }
+        
+        .step.done {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        
+        .step-number {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+        }
+        
+        .step.active .step-number {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        
+        .step.done .step-number {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-header h2 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .card-body { padding: 1.25rem; }
+        
+        /* Drop zone */
+        .drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 0.75rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+        
+        .drop-zone-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone:hover .drop-zone-icon {
+            background: var(--accent-glow);
+            transform: scale(1.05);
+        }
+        
+        .drop-zone-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+        }
+        
+        .drop-zone h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .drop-zone p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .file-types {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .file-type-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        
+        /* Form fields */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .steps { flex-direction: column; }
+        }
+        
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .form-group select, .form-group input[type="text"] {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.75rem;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--accent);
+        }
+        
+        /* Preview table */
+        .preview-wrapper {
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+        
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        
+        .preview-table th {
+            background: var(--bg-elevated);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+        
+        .preview-table td {
+            padding: 0.4rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            font-family: 'SF Mono', 'Menlo', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .preview-table tr:hover td {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+        
+        .preview-info {
+            display: flex;
+            gap: 2rem;
+            padding: 0.75rem 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .preview-info span { color: var(--text-primary); font-weight: 600; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.5rem;
+            border-radius: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            box-shadow: 0 2px 12px var(--accent-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: var(--bg-primary);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.6rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-info {
+            background: var(--accent-glow);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--accent-hover);
+        }
+        
+        .alert-success {
+            background: var(--success-bg);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            color: var(--success);
+        }
+        
+        .alert-error {
+            background: var(--error-bg);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            color: var(--error);
+        }
+        
+        .alert-warning {
+            background: var(--warning-bg);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+        }
+        
+        .alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+        
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-elevated);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        
+        /* File info bar */
+        .file-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: var(--bg-elevated);
+            border-radius: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        
+        .file-info-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .file-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.5rem;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-icon svg { width: 18px; height: 18px; color: var(--accent); }
+        
+        .file-name { font-size: 0.85rem; font-weight: 600; }
+        .file-size { font-size: 0.75rem; color: var(--text-secondary); }
+        
+        .remove-file {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            transition: all 0.2s;
+        }
+        
+        .remove-file:hover { color: var(--error); background: var(--error-bg); }
+        
+        /* CSV format help */
+        .format-help {
+            background: var(--bg-elevated);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .format-help h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .format-help code {
+            display: block;
+            background: var(--bg-primary);
+            padding: 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+        
+        /* Success state */
+        .success-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+        
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--success-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+        
+        .success-icon svg { width: 32px; height: 32px; color: var(--success); }
+        
+        .success-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .success-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-item {
+            background: var(--bg-elevated);
+            padding: 1rem;
+            border-radius: 0.6rem;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+        
+        /* Spinner */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        
+        /* Hidden */
+        .hidden { display: none !important; }
+        
+        /* Existing candles section */
+        .existing-data {
+            margin-top: 0.5rem;
+        }
+        
+        .existing-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+        }
+        
+        .existing-item:last-child { border-bottom: none; }
+        
+        .existing-item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .exchange-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.25rem;
+            background: var(--accent-glow);
+            color: var(--accent-hover);
+        }
+        
+        .date-range {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <a href="/">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Dashboard
+                </a>
+                <h1>Upload Market Data</h1>
+                <span class="header-badge">Beta</span>
+            </div>
+        </div>
+
+        <!-- Steps -->
+        <div class="steps">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                Upload File
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                Configure & Preview
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                Import & Backtest
+            </div>
+        </div>
+
+        <!-- Step 1: Upload -->
+        <div id="section-upload" class="card">
+            <div class="card-header">
+                <h2>📁 Select Data File</h2>
+            </div>
+            <div class="card-body">
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" accept=".csv,.txt,.tsv">
+                    <div class="drop-zone-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                    </div>
+                    <h3>Drop your historical data file here</h3>
+                    <p>or click to browse files</p>
+                    <div class="file-types">
+                        <span class="file-type-badge">CSV</span>
+                        <span class="file-type-badge">TXT</span>
+                        <span class="file-type-badge">TSV</span>
+                    </div>
+                </div>
+                
+                <div class="format-help">
+                    <h4>📋 Expected CSV Format</h4>
+                    <code>timestamp,open,high,low,close,volume
+1609459200000,29000.0,29100.0,28900.0,29050.0,100.5
+1609459260000,29050.0,29150.0,28950.0,29100.0,200.3</code>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        Column names are case-insensitive. Timestamps can be milliseconds, seconds, or date strings. 
+                        Columns: timestamp (or date/time/unix), open, high, low, close, volume.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Configure & Preview (hidden initially) -->
+        <div id="section-config" class="card hidden">
+            <div class="card-header">
+                <h2>⚙️ Configure Import</h2>
+            </div>
+            <div class="card-body">
+                <!-- File info -->
+                <div class="file-info" id="fileInfoBar">
+                    <div class="file-info-left">
+                        <div class="file-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="file-name" id="fileName">—</div>
+                            <div class="file-size" id="fileSize">—</div>
+                        </div>
+                    </div>
+                    <button class="remove-file" onclick="resetUpload()" title="Remove file">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Configuration form -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Exchange</label>
+                        <select id="exchangeSelect">
+                            <option value="Binance Perpetual Futures">Binance Futures</option>
+                            <option value="Binance Spot">Binance Spot</option>
+                            <option value="Bybit USDT Perpetual">Bybit USDT Perp</option>
+                            <option value="Bybit USDC Perpetual">Bybit USDC Perp</option>
+                            <option value="Bybit Spot">Bybit Spot</option>
+                            <option value="Coinbase Spot">Coinbase Spot</option>
+                            <option value="Gate USDT Perpetual">Gate Futures</option>
+                            <option value="Hyperliquid Perpetual">Hyperliquid</option>
+                            <option value="Custom Exchange">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Symbol</label>
+                        <input type="text" id="symbolInput" placeholder="e.g. BTC-USDT" value="BTC-USDT">
+                    </div>
+                    <div class="form-group">
+                        <label>Timeframe</label>
+                        <select id="timeframeSelect">
+                            <option value="1m" selected>1 Minute</option>
+                            <option value="3m">3 Minutes</option>
+                            <option value="5m">5 Minutes</option>
+                            <option value="15m">15 Minutes</option>
+                            <option value="30m">30 Minutes</option>
+                            <option value="1h">1 Hour</option>
+                            <option value="4h">4 Hours</option>
+                            <option value="1D">1 Day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Data preview -->
+                <div style="margin-top: 1.5rem;">
+                    <div class="card-header" style="padding: 0; border: none; margin-bottom: 0.75rem;">
+                        <h2>📊 Data Preview</h2>
+                        <span id="rowCount" style="font-size: 0.75rem; color: var(--text-muted);"></span>
+                    </div>
+                    <div class="preview-info" id="previewInfo"></div>
+                    <div class="preview-wrapper" style="max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 0.5rem;">
+                        <table class="preview-table" id="previewTable">
+                            <thead><tr id="previewHead"></tr></thead>
+                            <tbody id="previewBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Import button -->
+        <div id="section-import-btn" class="btn-group hidden">
+            <button class="btn btn-secondary" onclick="resetUpload()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Reset
+            </button>
+            <button class="btn btn-primary" id="importBtn" onclick="importData()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Import Data
+            </button>
+        </div>
+
+        <!-- Importing progress (hidden) -->
+        <div id="section-progress" class="card hidden">
+            <div class="card-body" style="text-align: center; padding: 2rem;">
+                <div class="spinner" style="margin: 0 auto 1rem;"></div>
+                <h3 style="font-size: 0.95rem;">Importing data...</h3>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">This may take a moment for large files.</p>
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success (hidden) -->
+        <div id="section-success" class="card hidden">
+            <div class="card-body success-card">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                </div>
+                <h2>Data Imported Successfully!</h2>
+                <p id="successMessage">Your historical data has been imported and is ready for backtesting.</p>
+                
+                <div class="success-stats" id="successStats"></div>
+
+                <div class="btn-group" style="justify-content: center;">
+                    <button class="btn btn-secondary" onclick="resetUpload()">
+                        Upload More Data
+                    </button>
+                    <a href="/" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        Run Backtest
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error (hidden) -->
+        <div id="section-error" class="hidden">
+            <div class="alert alert-error">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>
+                </svg>
+                <div>
+                    <strong>Import Failed</strong>
+                    <p id="errorMessage" style="margin-top: 0.25rem;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Existing Data -->
+        <div class="card" id="existingDataCard">
+            <div class="card-header">
+                <h2>📦 Existing Data in Database</h2>
+                <button class="btn btn-secondary" onclick="loadExistingData()" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                    Refresh
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="existing-data" id="existingData">
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 1rem;">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let csvContent = '';
+        let authToken = '';
+        let parsedRows = [];
+        let parsedHeaders = [];
+
+        // Get auth token from cookie or localStorage
+        function getAuthToken() {
+            // Try to get from the cookie that Nuxt sets
+            const cookies = document.cookie.split(';');
+            for(const c of cookies) {
+                const [key, val] = c.trim().split('=');
+                if (key === 'auth_token' || key === 'token') return val;
+            }
+            // Try localStorage
+            const stored = localStorage.getItem('auth_token') || localStorage.getItem('token');
+            if (stored) return stored;
+            
+            // Prompt for password
+            return null;
+        }
+
+        async function ensureAuth() {
+            if (authToken) return true;
+            
+            authToken = getAuthToken();
+            if (authToken) return true;
+            
+            // Ask user for password
+            const password = prompt('Enter your Nezuko password to authenticate:');
+            if (!password) return false;
+            
+            try {
+                const res = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await res.json();
+                if (data.auth_token) {
+                    authToken = data.auth_token;
+                    localStorage.setItem('auth_token', authToken);
+                    return true;
+                }
+            } catch(e) {}
+            
+            alert('Authentication failed. Please check your password.');
+            return false;
+        }
+
+        // File handling
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) handleFile(file);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) handleFile(file);
+        });
+
+        function handleFile(file) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['csv', 'txt', 'tsv'].includes(ext)) {
+                showError('Please upload a CSV, TXT, or TSV file with OHLCV data.');
+                return;
+            }
+
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                csvContent = e.target.result;
+                parseAndPreview(csvContent);
+                showSection('config');
+            };
+            reader.readAsText(file);
+        }
+
+        function parseAndPreview(content) {
+            const lines = content.trim().split('\n');
+            if (lines.length < 2) {
+                showError('File must have a header row and at least one data row.');
+                return;
+            }
+
+            // Detect delimiter
+            const firstLine = lines[0];
+            let delimiter = ',';
+            if (firstLine.includes('\t')) delimiter = '\t';
+            else if (firstLine.includes(';')) delimiter = ';';
+
+            parsedHeaders = firstLine.split(delimiter).map(h => h.trim().replace(/"/g, ''));
+            parsedRows = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                const cells = lines[i].split(delimiter).map(c => c.trim().replace(/"/g, ''));
+                parsedRows.push(cells);
+            }
+
+            // Build preview table (show first 20 rows)
+            const thead = document.getElementById('previewHead');
+            const tbody = document.getElementById('previewBody');
+            thead.innerHTML = '';
+            tbody.innerHTML = '';
+
+            parsedHeaders.forEach(h => {
+                const th = document.createElement('th');
+                th.textContent = h;
+                thead.appendChild(th);
+            });
+
+            const showRows = parsedRows.slice(0, 20);
+            showRows.forEach(row => {
+                const tr = document.createElement('tr');
+                row.forEach((cell, i) => {
+                    const td = document.createElement('td');
+                    // Format timestamps for readability
+                    if (i === 0 && parsedHeaders[0].toLowerCase().match(/timestamp|time|date|unix/)) {
+                        const ts = parseFloat(cell);
+                        if (ts > 1e12) {
+                            td.textContent = new Date(ts).toISOString().slice(0, 19).replace('T', ' ');
+                        } else if (ts > 1e9) {
+                            td.textContent = new Date(ts * 1000).toISOString().slice(0, 19).replace('T', ' ');
+                        } else {
+                            td.textContent = cell;
+                        }
+                    } else {
+                        td.textContent = cell;
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('rowCount').textContent = 
+                `${parsedRows.length.toLocaleString()} rows`;
+
+            // Preview info
+            const previewInfo = document.getElementById('previewInfo');
+            if (parsedRows.length > 0) {
+                const firstTs = parsedRows[0][0];
+                const lastTs = parsedRows[parsedRows.length - 1][0];
+                let startDate = firstTs, endDate = lastTs;
+                
+                const ts1 = parseFloat(firstTs);
+                if (ts1 > 1e12) {
+                    startDate = new Date(ts1).toISOString().slice(0, 10);
+                    endDate = new Date(parseFloat(lastTs)).toISOString().slice(0, 10);
+                } else if (ts1 > 1e9) {
+                    startDate = new Date(ts1 * 1000).toISOString().slice(0, 10);
+                    endDate = new Date(parseFloat(lastTs) * 1000).toISOString().slice(0, 10);
+                }
+                
+                previewInfo.innerHTML = `
+                    <div>Rows: <span>${parsedRows.length.toLocaleString()}</span></div>
+                    <div>Columns: <span>${parsedHeaders.length}</span></div>
+                    <div>Start: <span>${startDate}</span></div>
+                    <div>End: <span>${endDate}</span></div>
+                `;
+            }
+
+            // Update steps
+            setStep(2);
+        }
+
+        async function importData() {
+            if (!csvContent) return;
+            
+            const authenticated = await ensureAuth();
+            if (!authenticated) return;
+
+            const exchange = document.getElementById('exchangeSelect').value;
+            const symbol = document.getElementById('symbolInput').value;
+            const timeframe = document.getElementById('timeframeSelect').value;
+
+            if (!symbol.trim()) {
+                showError('Please enter a symbol (e.g., BTC-USDT).');
+                return;
+            }
+
+            // Show progress
+            showSection('progress');
+            setStep(3);
+            
+            // Animate progress bar
+            const fill = document.getElementById('progressFill');
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress = Math.min(progress + Math.random() * 15, 90);
+                fill.style.width = progress + '%';
+            }, 300);
+
+            try {
+                const res = await fetch('/candles/upload-csv', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': authToken
+                    },
+                    body: JSON.stringify({
+                        exchange: exchange,
+                        symbol: symbol,
+                        timeframe: timeframe,
+                        csv_content: csvContent,
+                        on_conflict: 'replace'
+                    })
+                });
+
+                clearInterval(progressInterval);
+                fill.style.width = '100%';
+
+                const data = await res.json();
+                
+                if (res.ok && data.success) {
+                    // Show success
+                    setTimeout(() => {
+                        showSuccess(data);
+                    }, 500);
+                } else {
+                    showError(data.message || data.error || 'Unknown error during import.');
+                    showSection('config');
+                    setStep(2);
+                }
+            } catch(e) {
+                clearInterval(progressInterval);
+                showError('Network error: ' + e.message);
+                showSection('config');
+                setStep(2);
+            }
+        }
+
+        function showSuccess(data) {
+            showSection('success');
+            
+            document.getElementById('successMessage').textContent = data.message || 
+                `Successfully imported ${data.total_candles} candles.`;
+            
+            const stats = document.getElementById('successStats');
+            stats.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${(data.total_candles || 0).toLocaleString()}</div>
+                    <div class="stat-label">Candles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.start_date || '—'}</div>
+                    <div class="stat-label">Start Date</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${data.end_date || '—'}</div>
+                    <div class="stat-label">End Date</div>
+                </div>
+            `;
+            
+            loadExistingData();
+        }
+
+        function showError(msg) {
+            document.getElementById('errorMessage').textContent = msg;
+            document.getElementById('section-error').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('section-error').classList.add('hidden');
+            }, 8000);
+        }
+
+        function showSection(section) {
+            document.getElementById('section-upload').classList.toggle('hidden', section !== 'upload');
+            document.getElementById('section-config').classList.toggle('hidden', section !== 'config');
+            document.getElementById('section-import-btn').classList.toggle('hidden', section !== 'config');
+            document.getElementById('section-progress').classList.toggle('hidden', section !== 'progress');
+            document.getElementById('section-success').classList.toggle('hidden', section !== 'success');
+        }
+
+        function setStep(step) {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById('step' + i);
+                el.classList.remove('active', 'done');
+                if (i < step) el.classList.add('done');
+                else if (i === step) el.classList.add('active');
+            }
+        }
+
+        function resetUpload() {
+            csvContent = '';
+            parsedRows = [];
+            parsedHeaders = [];
+            fileInput.value = '';
+            document.getElementById('section-error').classList.add('hidden');
+            showSection('upload');
+            setStep(1);
+        }
+
+        async function loadExistingData() {
+            const authenticated = await ensureAuth();
+            if (!authenticated) {
+                document.getElementById('existingData').innerHTML = 
+                    '<p style="text-align: center; color: var(--text-muted); padding: 1rem;">Login required to view existing data.</p>';
+                return;
+            }
+            
+            try {
+                const res = await fetch('/candles/existing', {
+                    method: 'POST',
+                    headers: { 'Authorization': authToken }
+                });
+                const data = await res.json();
+                
+                const container = document.getElementById('existingData');
+                if (!data.data || data.data.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 1.5rem;">No data imported yet. Upload a CSV file above to get started!</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.data.map(item => `
+                    <div class="existing-item">
+                        <div class="existing-item-left">
+                            <span class="exchange-badge">${item.exchange}</span>
+                            <strong>${item.symbol}</strong>
+                        </div>
+                        <span class="date-range">${item.start_date} → ${item.end_date}</span>
+                    </div>
+                `).join('');
+            } catch(e) {
+                document.getElementById('existingData').innerHTML = 
+                    '<p style="text-align: center; color: var(--text-muted); padding: 1rem;">Could not load existing data.</p>';
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Init
+        loadExistingData();
+    </script>
+</body>
+</html>

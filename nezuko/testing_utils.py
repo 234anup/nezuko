@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.config import reset_config
 from nezuko.enums import exchanges
 from nezuko.factories import candles_from_close_prices
@@ -8,14 +8,14 @@ from nezuko.config import config
 
 def get_btc_and_eth_candles():
     candles = {
-        jh.key(exchanges.SANDBOX, 'BTC-USDT'): {
+        nh.key(exchanges.SANDBOX, 'BTC-USDT'): {
             'exchange': exchanges.SANDBOX,
             'symbol': 'BTC-USDT',
             'candles': candles_from_close_prices(range(101, 200)),
         }
     }
 
-    candles[jh.key(exchanges.SANDBOX, 'ETH-USDT')] = {
+    candles[nh.key(exchanges.SANDBOX, 'ETH-USDT')] = {
         'exchange': exchanges.SANDBOX,
         'symbol': 'ETH-USDT',
         'candles': candles_from_close_prices(range(1, 100))
@@ -25,7 +25,7 @@ def get_btc_and_eth_candles():
 
 def get_btc_candles(candles_count=100):
     return {
-        jh.key(exchanges.SANDBOX, 'BTC-USDT'): {
+        nh.key(exchanges.SANDBOX, 'BTC-USDT'): {
             'exchange': exchanges.SANDBOX,
             'symbol': 'BTC-USDT',
             'candles': candles_from_close_prices(range(1, candles_count)),
@@ -35,7 +35,7 @@ def get_btc_candles(candles_count=100):
 
 def get_downtrend_candles(candles_count=100):
     return {
-        jh.key(exchanges.SANDBOX, 'BTC-USDT'): {
+        nh.key(exchanges.SANDBOX, 'BTC-USDT'): {
             'exchange': exchanges.SANDBOX,
             'symbol': 'BTC-USDT',
             'candles': candles_from_close_prices(range(candles_count, 10, -1)),

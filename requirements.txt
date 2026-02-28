@@ -32,4 +32,6 @@ ray; python_version not in "3.13"
 eth-account~=0.13.5
 msgpack~=1.1.0
 starkbank-ecdsa~=1.1.0
-nezuko-rust==1.0.1
+jesse-rust==1.0.1
+yfinance>=0.2.36
+dukascopy-python>=4.0.0

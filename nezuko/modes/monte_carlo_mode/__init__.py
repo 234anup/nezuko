@@ -1,7 +1,7 @@
 from multiprocessing import cpu_count
 from typing import Dict, List, Optional
 import arrow
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.modes.backtest_mode import load_candles
 from nezuko.services.validators import validate_routes
 from nezuko.store import store
@@ -33,7 +33,7 @@ def run(
     pipeline_params: Optional[dict],
     state: dict,
 ) -> None:
-    if jh.python_version() == (3, 13):
+    if nh.python_version() == (3, 13):
         raise ValueError(
             'Monte Carlo mode is not supported on Python 3.13. The "Ray" library used for Monte Carlo does not support Python 3.13 yet. Please use Python 3.12 or lower.')
 
@@ -89,8 +89,8 @@ def run(
     if existing_session:
         update_monte_carlo_session_status(session_id, 'running')
         update_monte_carlo_session_state(session_id, state, strategy_codes)
-        if jh.is_debugging():
-            jh.debug(f"Resuming existing Monte Carlo session with ID: {session_id}")
+        if nh.is_debugging():
+            nh.debug(f"Resuming existing Monte Carlo session with ID: {session_id}")
     else:
         store_monte_carlo_session(
             id=session_id,
@@ -98,12 +98,12 @@ def run(
             state=state,
             strategy_codes=strategy_codes if strategy_codes else None
         )
-        if jh.is_debugging():
-            jh.debug(f"Created new Monte Carlo session with ID: {session_id}")
+        if nh.is_debugging():
+            nh.debug(f"Created new Monte Carlo session with ID: {session_id}")
 
     # Load historical candles AFTER session is persisted
-    start_date_timestamp = jh.arrow_to_timestamp(arrow.get(start_date, 'YYYY-MM-DD'))
-    finish_date_timestamp = jh.arrow_to_timestamp(arrow.get(finish_date, 'YYYY-MM-DD'))
+    start_date_timestamp = nh.arrow_to_timestamp(arrow.get(start_date, 'YYYY-MM-DD'))
+    finish_date_timestamp = nh.arrow_to_timestamp(arrow.get(finish_date, 'YYYY-MM-DD'))
     warmup_candles, candles = load_candles(start_date_timestamp, finish_date_timestamp)
 
     # Create and run Monte Carlo runner

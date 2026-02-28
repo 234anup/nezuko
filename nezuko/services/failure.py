@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services import logger as nezuko_logger
 import threading
 import traceback
@@ -16,10 +16,10 @@ def register_custom_exception_handler() -> None:
 
         if args.exc_type.__name__ == 'Termination':
             sync_publish('termination', {})
-            jh.terminate_app()
+            nh.terminate_app()
         else:
             # send notifications if it's a live session
-            if jh.is_live():
+            if nh.is_live():
                 nezuko_logger.error(
                     f'{args.exc_type.__name__}: {args.exc_value}'
                 )
@@ -37,7 +37,7 @@ def register_custom_exception_handler() -> None:
                     live_session_repository.update_live_session_status(store.app.session_id, live_session_statuses.STOPPED)
                     live_session_repository.update_live_session_finished(store.app.session_id)
                 except Exception as e:
-                    jh.debug(f'Error storing live session exception: {e}')
+                    nh.debug(f'Error storing live session exception: {e}')
 
             sync_publish('exception', {
                 'error': f"{args.exc_type.__name__}: {str(args.exc_value)}",
@@ -55,4 +55,4 @@ def terminate_session():
 
     nezuko_logger.error('Session terminated as the result of an uncaught exception')
 
-    jh.terminate_app()
+    nh.terminate_app()

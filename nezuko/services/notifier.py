@@ -1,5 +1,5 @@
 import requests
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from timeloop import Timeloop
 from datetime import timedelta
 
@@ -64,7 +64,7 @@ def notify(msg: str, webhook=None) -> None:
 def _telegram(msg: str, token: str, chat_id: str) -> None:
     from nezuko.services import logger
 
-    if not token or not jh.get_config('env.notifications.enabled'):
+    if not token or not nh.get_config('env.notifications.enabled'):
         return
 
     try:
@@ -83,7 +83,7 @@ def _telegram(msg: str, token: str, chat_id: str) -> None:
 def _discord(msg: str, webhook_address=None) -> None:
     from nezuko.services import logger
 
-    if not jh.get_config('env.notifications.enabled'):
+    if not nh.get_config('env.notifications.enabled'):
         return
 
     try:
@@ -100,7 +100,7 @@ def _discord(msg: str, webhook_address=None) -> None:
 def _slack(msg: str, webhook_address) -> None:
     from nezuko.services import logger
 
-    if not jh.get_config('env.notifications.enabled'):
+    if not nh.get_config('env.notifications.enabled'):
         return
 
     payload = {

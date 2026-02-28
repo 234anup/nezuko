@@ -3,7 +3,7 @@ import os
 import numpy as np
 import peewee
 from fastapi.responses import FileResponse
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.info import live_trading_exchanges, backtesting_exchanges
 from nezuko.repositories import candle_repository
 from nezuko.services import candle_service
@@ -28,9 +28,9 @@ def get_candles(exchange: str, symbol: str, timeframe: str):
     db_config = json.loads(o.json)
     warmup_candles_num = db_config['live']['warm_up_candles']
 
-    one_min_count = jh.timeframe_to_one_minutes(timeframe)
-    finish_date = jh.now(force_fresh=True)
-    start_date = jh.get_candle_start_timestamp_based_on_timeframe(timeframe, warmup_candles_num)
+    one_min_count = nh.timeframe_to_one_minutes(timeframe)
+    finish_date = nh.now(force_fresh=True)
+    start_date = nh.get_candle_start_timestamp_based_on_timeframe(timeframe, warmup_candles_num)
 
     # fetch value of generate_candles_from_1m fresh from the database
     o = Option.get(Option.type == 'config')
@@ -96,7 +96,7 @@ def get_config(client_config: dict, has_live=False) -> dict:
 
         # merge it with client's config (because it could include new keys added),
         # update it in the database, and then return it
-        data = jh.merge_dicts(client_config, json.loads(o.json))
+        data = nh.merge_dicts(client_config, json.loads(o.json))
 
         # make sure the list of BACKTEST exchanges is up to date
         for k in list(data['backtest']['exchanges'].keys()):
@@ -109,14 +109,14 @@ def get_config(client_config: dict, has_live=False) -> dict:
                 if k not in live_trading_exchanges:
                     del data['live']['exchanges'][k]
 
-        o.updated_at = jh.now(True)
+        o.updated_at = nh.now(True)
         o.save()
     except peewee.DoesNotExist:
         # if not found, that means it's the first time. Store in the DB and
         # then return what was sent from the client side without changing it
         o = Option({
-            'id': jh.generate_unique_id(),
-            'updated_at': jh.now(True),
+            'id': nh.generate_unique_id(),
+            'updated_at': nh.now(True),
             'type': 'config',
             'json': json.dumps(client_config)
         })
@@ -141,7 +141,7 @@ def update_config(client_config: dict):
     o = Option.get(Option.type == 'config')
 
     o.json = json.dumps(client_config)
-    o.updated_at = jh.now(True)
+    o.updated_at = nh.now(True)
 
     o.save()
 
@@ -167,7 +167,7 @@ def download_file(mode: str, file_type: str, session_id: str = None):
     elif mode == 'optimize' and file_type == 'log':
         path = f'storage/logs/optimize-mode.txt'
         # filename should be "optimize-" + current timestamp
-        filename = f'optimize-{jh.timestamp_to_date(jh.now(True))}.txt'
+        filename = f'optimize-{nh.timestamp_to_date(nh.now(True))}.txt'
     elif mode == 'monte-carlo' and file_type == 'log':
         path = f'storage/logs/monte-carlo-mode/{session_id}.txt'
         filename = f'monte-carlo-{session_id}.txt'
@@ -298,13 +298,13 @@ def import_api_keys_from_csv(content: str) -> Dict[str, any]:
 
             # Persist
             exchange_api_key: ExchangeApiKeys = ExchangeApiKeys.create(
-                id=jh.generate_unique_id(),
+                id=nh.generate_unique_id(),
                 exchange_name=exchange,
                 name=name,
                 api_key=api_key,
                 api_secret=api_secret,
                 additional_fields=json.dumps(additional_fields),
-                created_at=jh.now_to_datetime(),
+                created_at=nh.now_to_datetime(),
                 general_notifications_id=None,
                 error_notifications_id=None
             )
@@ -330,7 +330,7 @@ def get_backtest_logs(session_id: str):
     with open(path, "r") as f:
         content = f.read()
 
-    return jh.compressed_response(content)
+    return nh.compressed_response(content)
 
 
 def get_monte_carlo_logs(session_id: str):

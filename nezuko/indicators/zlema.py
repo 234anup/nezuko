@@ -3,7 +3,7 @@ from typing import Union
 import numpy as np
 
 from nezuko.helpers import get_candle_source, same_length, slice_candles
-import nezuko_rust
+import jesse_rust
 
 
 def zlema(candles: np.ndarray, period: int = 20, source_type: str = "close", sequential: bool = False) -> Union[
@@ -25,6 +25,6 @@ def zlema(candles: np.ndarray, period: int = 20, source_type: str = "close", seq
         source = get_candle_source(candles, source_type=source_type)
         
     # Use the Rust implementation
-    res = nezuko_rust.zlema(source, period)
+    res = jesse_rust.zlema(source, period)
 
     return same_length(candles, res) if sequential else res[-1]

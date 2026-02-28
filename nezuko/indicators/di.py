@@ -3,7 +3,7 @@ from collections import namedtuple
 import numpy as np
 
 from nezuko.helpers import slice_candles
-from nezuko_rust import di as di_rust
+from jesse_rust import di as di_rust
 
 DI = namedtuple('DI', ['plus', 'minus'])
 

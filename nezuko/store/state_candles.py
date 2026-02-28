@@ -1,6 +1,6 @@
 import numpy as np
 from nezuko.routes import router
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.config import config
 from nezuko.enums import timeframes
 from nezuko.exceptions import RouteNotFound
@@ -19,7 +19,7 @@ class CandlesState:
         self.are_all_initiated = True
 
     def get_storage(self, exchange: str, symbol: str, timeframe: str) -> DynamicNumpyArray:
-        key = jh.key(exchange, symbol, timeframe)
+        key = nh.key(exchange, symbol, timeframe)
 
         try:
             return self.storage[key]
@@ -31,20 +31,20 @@ class CandlesState:
             exchange, symbol = r['exchange'], r['symbol']
 
             # initiate the '1m' timeframes
-            key = jh.key(exchange, symbol, timeframes.MINUTE_1)
+            key = nh.key(exchange, symbol, timeframes.MINUTE_1)
             self.storage[key] = DynamicNumpyArray((bucket_size, 6))
 
             for timeframe in config['app']['considering_timeframes']:
-                key = jh.key(exchange, symbol, timeframe)
+                key = nh.key(exchange, symbol, timeframe)
                 # ex: 1440 / 60 + 1 (reserve one for forming candle)
-                total_bigger_timeframe = int((bucket_size / jh.timeframe_to_one_minutes(timeframe)) + 1)
+                total_bigger_timeframe = int((bucket_size / nh.timeframe_to_one_minutes(timeframe)) + 1)
                 self.storage[key] = DynamicNumpyArray((total_bigger_timeframe, 6))
 
 
     def forming_estimation(self, exchange: str, symbol: str, timeframe: str) -> tuple:
-        long_key = jh.key(exchange, symbol, timeframe)
-        short_key = jh.key(exchange, symbol, '1m')
-        required_1m_to_complete_count = jh.timeframe_to_one_minutes(timeframe)
+        long_key = nh.key(exchange, symbol, timeframe)
+        short_key = nh.key(exchange, symbol, '1m')
+        required_1m_to_complete_count = nh.timeframe_to_one_minutes(timeframe)
         current_1m_count = len(self.get_storage(exchange, symbol, '1m'))
         dif = current_1m_count % required_1m_to_complete_count
         return dif, long_key, short_key

@@ -4,13 +4,13 @@ from time import time
 from typing import Any
 from functools import lru_cache
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 
 class Cache:
     def __init__(self, path: str) -> None:
         self.path = path
-        self.driver = jh.get_config('env.caching.driver', 'pickle')
+        self.driver = nh.get_config('env.caching.driver', 'pickle')
 
         if self.driver == 'pickle':
             # make sure path exists

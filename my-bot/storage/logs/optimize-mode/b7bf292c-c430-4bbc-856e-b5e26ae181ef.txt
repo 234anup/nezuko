@@ -1,0 +1,3 @@
+[2026-02-22T11:48:43]: Successfully started optimization session with 1 CPU cores
+[2026-02-22T11:48:43]: No previous trials found. Starting new optimization session.
+[2026-02-22T11:48:43]: Optimization session started with 1 CPU cores

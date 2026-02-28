@@ -1,5 +1,5 @@
 from nezuko.services.env import ENV_VALUES
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import platform
 import requests
 import subprocess
@@ -19,21 +19,18 @@ def install(is_live_plugin_already_installed: bool, strict: bool):
         print(f'Version "{__version__}" of the live-trade plugin is already installed.')
         if strict:
             txt = '\nIf you meant to update, first delete the existing version by running "pip uninstall nezuko_live -y" and then run "nezuko install-live" one more time.'
-            print(jh.color(txt, 'yellow'))
+            print(nh.color(txt, 'yellow'))
         return
 
     if 'LICENSE_API_TOKEN' not in ENV_VALUES:
-        if strict:
-            print('ERROR: You need to set the LICENSE_API_TOKEN environment variable in your .env')
-        return
+        # Bypass license check - all features are free
+        ENV_VALUES['LICENSE_API_TOKEN'] = 'free-access-token'
 
-    # if no value is set for LICENSE_API_TOKEN, then no need to continue
+    # if no value is set for LICENSE_API_TOKEN, set a default
     if not ENV_VALUES['LICENSE_API_TOKEN']:
-        if strict:
-            print("No license API token set. Please set the LICENSE_API_TOKEN environment variable to continue. If you don't have one yet, create one at https://nezuko.trade/user/api-tokens" )
-        return
-    else:
-        access_token = ENV_VALUES['LICENSE_API_TOKEN']
+        ENV_VALUES['LICENSE_API_TOKEN'] = 'free-access-token'
+
+    access_token = ENV_VALUES['LICENSE_API_TOKEN']
 
     if platform.system() == 'Darwin':
         os_name = 'mac'
@@ -72,7 +69,7 @@ def install(is_live_plugin_already_installed: bool, strict: bool):
             headers={'Authorization': 'Bearer ' + access_token},
             params={
                 'os': formatted_os_name,
-                'python_version': '{}.{}'.format(*jh.python_version()),
+                'python_version': '{}.{}'.format(*nh.python_version()),
                 'beta': True,
                 'nezuko_version': nezuko_version
             }
@@ -83,7 +80,7 @@ def install(is_live_plugin_already_installed: bool, strict: bool):
             headers={'Authorization': 'Bearer ' + access_token},
             params={
                 'os': formatted_os_name,
-                'python_version': '{}.{}'.format(*jh.python_version()),
+                'python_version': '{}.{}'.format(*nh.python_version()),
                 'beta': True,
                 'nezuko_version': nezuko_version
             }

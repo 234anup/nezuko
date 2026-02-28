@@ -1,4 +1,4 @@
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.notifier import notify
 from nezuko.services.redis import sync_publish
 import logging
@@ -9,26 +9,26 @@ LOGGERS = {}
 
 
 def _init_main_logger():
-    session_id = jh.get_session_id()
-    jh.make_directory('storage/logs/live-mode')
-    jh.make_directory('storage/logs/backtest-mode')
-    jh.make_directory('storage/logs/optimize-mode')
-    jh.make_directory('storage/logs/collect-mode')
-    jh.make_directory('storage/logs/monte-carlo-mode')
+    session_id = nh.get_session_id()
+    nh.make_directory('storage/logs/live-mode')
+    nh.make_directory('storage/logs/backtest-mode')
+    nh.make_directory('storage/logs/optimize-mode')
+    nh.make_directory('storage/logs/collect-mode')
+    nh.make_directory('storage/logs/monte-carlo-mode')
 
-    if jh.is_live():
+    if nh.is_live():
         filename = f'storage/logs/live-mode/{session_id}.txt'
-    elif jh.is_optimizing():
+    elif nh.is_optimizing():
         filename = f'storage/logs/optimize-mode/{session_id}.txt'
-    elif jh.is_backtesting():
+    elif nh.is_backtesting():
         filename = f'storage/logs/backtest-mode/{session_id}.txt'
     else:
         filename = 'storage/logs/etc.txt'
 
-    new_logger = logging.getLogger(jh.app_mode())
+    new_logger = logging.getLogger(nh.app_mode())
     new_logger.setLevel(logging.INFO)
     new_logger.addHandler(logging.FileHandler(filename, mode='w'))
-    LOGGERS[jh.app_mode()] = new_logger
+    LOGGERS[nh.app_mode()] = new_logger
 
 
 def create_logger_file(name):
@@ -46,31 +46,31 @@ def reset():
 
 
 def info(msg: str, send_notification=False, webhook=None) -> None:
-    if jh.app_mode() not in LOGGERS and (jh.is_live() or (jh.is_backtesting() and jh.is_debugging())):
+    if nh.app_mode() not in LOGGERS and (nh.is_live() or (nh.is_backtesting() and nh.is_debugging())):
         _init_main_logger()
 
     msg = str(msg)
     from nezuko.store import store
 
-    log_id = jh.generate_unique_id()
+    log_id = nh.generate_unique_id()
     log_dict = {
         'id': log_id,
         'session_id': store.app.session_id,
-        'timestamp': jh.now_to_timestamp(),
+        'timestamp': nh.now_to_timestamp(),
         'message': msg
     }
 
     store.logs.info.append(log_dict)
 
-    if jh.is_live():
+    if nh.is_live():
         sync_publish('info_log', log_dict)
 
-    if jh.is_live() or (jh.is_backtesting() and jh.is_debugging()):
-        msg = f"[INFO | {jh.timestamp_to_time(jh.now_to_timestamp())[:19]}] {msg}"
-        logger = LOGGERS[jh.app_mode()]
+    if nh.is_live() or (nh.is_backtesting() and nh.is_debugging()):
+        msg = f"[INFO | {nh.timestamp_to_time(nh.now_to_timestamp())[:19]}] {msg}"
+        logger = LOGGERS[nh.app_mode()]
         logger.info(msg)
 
-    if jh.is_live():
+    if nh.is_live():
         from nezuko.models.Log import store_log_into_db
         store_log_into_db(log_dict, 'info')
 
@@ -79,7 +79,7 @@ def info(msg: str, send_notification=False, webhook=None) -> None:
 
 
 def error(msg: str, send_notification=True) -> None:
-    if jh.app_mode() not in LOGGERS:
+    if nh.app_mode() not in LOGGERS:
         _init_main_logger()
 
     # error logs should be logged as info logs as well
@@ -88,27 +88,27 @@ def error(msg: str, send_notification=True) -> None:
     msg = str(msg)
     from nezuko.store import store
 
-    log_id = jh.generate_unique_id()
+    log_id = nh.generate_unique_id()
     log_dict = {
         'id': log_id,
         'session_id': store.app.session_id,
-        'timestamp': jh.now_to_timestamp(),
+        'timestamp': nh.now_to_timestamp(),
         'message': msg
     }
 
-    if jh.is_live() and jh.get_config('env.notifications.events.errors', True) and send_notification:
+    if nh.is_live() and nh.get_config('env.notifications.events.errors', True) and send_notification:
         notify(f'ERROR:\n{msg}')
-    if (jh.is_backtesting() and jh.is_debugging()) or jh.is_live():
+    if (nh.is_backtesting() and nh.is_debugging()) or nh.is_live():
         sync_publish('error_log', log_dict)
 
     store.logs.errors.append(log_dict)
 
-    if jh.is_live() or jh.is_optimizing():
-        msg = f"[ERROR | {jh.timestamp_to_time(jh.now_to_timestamp())[:19]}] {msg}"
-        logger = LOGGERS[jh.app_mode()]
+    if nh.is_live() or nh.is_optimizing():
+        msg = f"[ERROR | {nh.timestamp_to_time(nh.now_to_timestamp())[:19]}] {msg}"
+        logger = LOGGERS[nh.app_mode()]
         logger.error(msg)
 
-    if jh.is_live():
+    if nh.is_live():
         from nezuko.models.Log import store_log_into_db
         store_log_into_db(log_dict, 'error')
 
@@ -118,10 +118,10 @@ def log_exchange_message(exchange, message):
     if not isinstance(message, str):
         message = str(message)
 
-    formatted_time = jh.timestamp_to_time(jh.now())[:19]
+    formatted_time = nh.timestamp_to_time(nh.now())[:19]
     message = f'[{formatted_time} - {exchange}]: ' + message
 
-    session_id = jh.get_session_id()
+    session_id = nh.get_session_id()
     logger_name = f'live-mode/{session_id}-raw-exchange-logs'
 
     if logger_name not in LOGGERS:
@@ -141,7 +141,7 @@ def log_optimize_mode(message, session_id: str):
     if not isinstance(message, str):
         message = str(message)
 
-    formatted_time = jh.timestamp_to_time(jh.now())[:19]
+    formatted_time = nh.timestamp_to_time(nh.now())[:19]
     message = f'[{formatted_time}]: ' + message
     
     # Check if we're in a Ray worker process
@@ -166,13 +166,13 @@ def log_optimize_mode(message, session_id: str):
                 f.write(message + '\n')
                 f.flush()  # Ensure it's written immediately
         except Exception as e:
-            jh.dump('error')
+            nh.dump('error')
             print(f"Warning: Failed to write to optimize mode log file {log_file}: {e}")
 
     # also, publish to redis
     sync_publish('log', {
-        'id': jh.generate_unique_id(),
-        'timestamp': jh.now_to_timestamp(),
+        'id': nh.generate_unique_id(),
+        'timestamp': nh.now_to_timestamp(),
         'message': message
     })
 
@@ -183,7 +183,7 @@ def log_monte_carlo(message, session_id: str):
     if not isinstance(message, str):
         message = str(message)
 
-    formatted_time = jh.timestamp_to_time(jh.now())[:19]
+    formatted_time = nh.timestamp_to_time(nh.now())[:19]
     message = f'[{formatted_time}]: ' + message
 
     # Check if we're in a Ray worker process
@@ -213,8 +213,8 @@ def log_monte_carlo(message, session_id: str):
 
     # Always publish to redis for real-time updates
     sync_publish('log', {
-        'id': jh.generate_unique_id(),
-        'timestamp': jh.now_to_timestamp(),
+        'id': nh.generate_unique_id(),
+        'timestamp': nh.now_to_timestamp(),
         'message': message
     })
 
@@ -223,7 +223,7 @@ def broadcast_error_without_logging(msg: str):
     msg = str(msg)
 
     sync_publish('error_log', {
-        'id': jh.generate_unique_id(),
-        'timestamp': jh.now_to_timestamp(),
+        'id': nh.generate_unique_id(),
+        'timestamp': nh.now_to_timestamp(),
         'message': msg
     })

@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 
 from nezuko.services import auth as authenticator
 from nezuko.services.web import ConfigRequestJson
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 
 router = APIRouter(prefix="/config", tags=["Configuration"])
 
@@ -20,7 +20,7 @@ def get_config(json_request: ConfigRequestJson, authorization: Optional[str] = H
     from nezuko.modes.data_provider import get_config as gc
 
     return JSONResponse({
-        'data': gc(json_request.current_config, has_live=jh.has_live_trade_plugin())
+        'data': gc(json_request.current_config, has_live=nh.has_live_trade_plugin())
     }, status_code=200)
 
 

@@ -1,7 +1,7 @@
 import numpy as np
 import peewee
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.db import database
 from nezuko.libs.dynamic_numpy_array import DynamicNumpyArray
 from nezuko.enums import trade_types
@@ -56,7 +56,7 @@ class ClosedTrade(peewee.Model):
     def to_json(self) -> dict:
         return {
             "id": self.id,
-            "strategy_name": jh.get_class_name(self.strategy_name),
+            "strategy_name": nh.get_class_name(self.strategy_name),
             "symbol": self.symbol,
             "exchange": self.exchange,
             "type": self.type,
@@ -76,7 +76,7 @@ class ClosedTrade(peewee.Model):
     def to_dict(self) -> dict:
         return {
             'id': self.id,
-            'strategy_name': jh.get_class_name(self.strategy_name),
+            'strategy_name': nh.get_class_name(self.strategy_name),
             'symbol': self.symbol,
             'exchange': self.exchange,
             'type': self.type,

@@ -1,5 +1,5 @@
 import pytest
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.factories import candles_from_close_prices
 from nezuko.strategies import Strategy
 from nezuko import research
@@ -24,7 +24,7 @@ def test_can_pass_strategy_as_string_in_futures_exchange():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,
@@ -70,7 +70,7 @@ def test_can_pass_strategy_as_class_in_a_futures_exchange():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,
@@ -114,7 +114,7 @@ def test_can_pass_strategy_as_class_in_a_spot_exchange():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,
@@ -161,7 +161,7 @@ def test_store_state_app_is_reset_properly_in_isolated_backtest():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,
@@ -215,7 +215,7 @@ def test_dna_method_works_in_isolated_backtest():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,
@@ -292,7 +292,7 @@ def test_backtest_function_only_accepts_candles_with_1m_time_difference():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': candles,
@@ -333,7 +333,7 @@ def test_passed_candles_are_not_affected_by_running_isolated_backtests():
     ]
     data_routes = []
     candles = {
-        jh.key(exchange_name, symbol): {
+        nh.key(exchange_name, symbol): {
             'exchange': exchange_name,
             'symbol': symbol,
             'candles': fake_candles,

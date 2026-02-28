@@ -1,7 +1,7 @@
 import threading
 from typing import Union
 
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.models.Order import Order
 from nezuko.services import logger
 
@@ -10,20 +10,20 @@ class API:
     def __init__(self) -> None:
         self.drivers = {}
 
-        if not jh.is_live():
+        if not nh.is_live():
             self.initiate_drivers()
 
     def initiate_drivers(self) -> None:
-        considering_exchanges = jh.get_config('app.considering_exchanges')
+        considering_exchanges = nh.get_config('app.considering_exchanges')
 
         # A helpful assertion
         if not len(considering_exchanges):
             raise Exception('No exchange is available for initiating in the API class')
 
         for e in considering_exchanges:
-            if jh.is_live():
+            if nh.is_live():
                 def initiate_ws(exchange_name: str) -> None:
-                    exchange_class = jh.get_config(f'app.live_drivers.{exchange_name}')
+                    exchange_class = nh.get_config(f'app.live_drivers.{exchange_name}')
                     self.drivers[exchange_name] = exchange_class()
 
                 threading.Thread(target=initiate_ws, args=[e]).start()

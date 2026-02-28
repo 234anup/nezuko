@@ -5,7 +5,7 @@ import multiprocessing as mp
 import traceback
 from nezuko.services.redis import sync_publish, sync_redis
 from nezuko.services.failure import terminate_session
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 from nezuko.services.env import ENV_VALUES
 import os
 import signal
@@ -24,7 +24,7 @@ class Process(mp.Process):
         except Exception as e:
             if type(e).__name__ == 'Termination':
                 sync_publish('termination', {})
-                jh.terminate_app()
+                nh.terminate_app()
             else:
                 sync_publish(
                     'exception',
@@ -46,9 +46,9 @@ class ProcessManager:
         self._pid_to_client_id_map = {}
         self.client_id_to_pid_to_map = {}
         try:
-            port = ENV_VALUES.get('APP_PORT', '9000')
+            port = ENV_VALUES.get('APP_PORT', '9900')
         except:
-            port = '9000'
+            port = '9900'
             
         self._active_workers_key = f"{port}|active-processes"
         self._cleanup_thread = threading.Thread(target=self._cleanup_finished_workers, daemon=True)
@@ -87,7 +87,7 @@ class ProcessManager:
             client_id: str = self._pid_to_client_id_map[self._prefixed_pid(pid)]
         except KeyError:
             return None
-        return jh.string_after_character(client_id, '|')
+        return nh.string_after_character(client_id, '|')
 
     def get_pid(self, client_id):
         return self.client_id_to_pid_to_map[self._prefixed_client_id(client_id)]
@@ -110,7 +110,7 @@ class ProcessManager:
                     
                 w.close()
             except Exception as e:
-                jh.debug(f"Error while terminating process: {str(e)}")
+                nh.debug(f"Error while terminating process: {str(e)}")
                 
         self._reset()
 
@@ -130,11 +130,11 @@ class ProcessManager:
                             # Remove from Redis active workers set
                             if client_id:
                                 sync_redis.srem(self._active_workers_key, client_id)
-                                jh.debug(f"Removed finished worker {client_id} from active workers")
+                                nh.debug(f"Removed finished worker {client_id} from active workers")
                         except Exception as e:
-                            jh.debug(f"Error during worker cleanup: {str(e)}")
+                            nh.debug(f"Error during worker cleanup: {str(e)}")
             except Exception as e:
-                jh.debug(f"Error in cleanup thread: {str(e)}")
+                nh.debug(f"Error in cleanup thread: {str(e)}")
             time.sleep(5)
 
     @property

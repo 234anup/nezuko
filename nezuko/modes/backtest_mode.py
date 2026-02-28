@@ -2,7 +2,7 @@ import time
 import re
 from typing import Dict, List, Tuple, Optional
 import numpy as np
-import nezuko.helpers as jh
+import nezuko.helpers as nh
 import nezuko.services.metrics as stats
 from nezuko import exceptions
 from nezuko.config import config
@@ -45,7 +45,7 @@ def run(
         fast_mode: bool = False,
         benchmark: bool = False
 ) -> None:
-    if not jh.is_unit_testing():
+    if not nh.is_unit_testing():
         # at every second, we check to see if it's time to execute stuff
         status_checker = Timeloop()
 
@@ -95,7 +95,7 @@ def _execute_backtest(
     from nezuko.config import set_config
 
     # inject config
-    if not jh.is_unit_testing():
+    if not nh.is_unit_testing():
         set_config(user_config)
     # add exchange to routes
     for r in routes:
@@ -121,7 +121,7 @@ def _execute_backtest(
     position_service.initialize_positions_state()
 
     # Store backtest session in database (only for UI dashboard, not for CLI/research)
-    if not jh.should_execute_silently():
+    if not nh.should_execute_silently():
         from nezuko.models.BacktestSession import store_backtest_session
         store_backtest_session(
             id=client_id,
@@ -132,8 +132,8 @@ def _execute_backtest(
     if candles is None:
         try:
             warmup_candles, candles = load_candles(
-                jh.date_to_timestamp(start_date),
-                jh.date_to_timestamp(finish_date)
+                nh.date_to_timestamp(start_date),
+                nh.date_to_timestamp(finish_date)
             )
             _handle_warmup_candles(warmup_candles, start_date)
         except exceptions.CandlesNotFound as e:
@@ -141,9 +141,9 @@ def _execute_backtest(
         except exceptions.CandleNotFoundInDatabase as e:
             _handle_sync_no_candles(e, start_date, exchange)
 
-    if not jh.should_execute_silently():
+    if not nh.should_execute_silently():
         sync_publish('general_info', {
-            'session_id': jh.get_session_id(),
+            'session_id': nh.get_session_id(),
             'debug_mode': str(config['app']['debug_mode']),
         })
         # candles info
@@ -157,7 +157,7 @@ def _execute_backtest(
     try:
         result = simulator(
             candles,
-            run_silently=jh.should_execute_silently(),
+            run_silently=nh.should_execute_silently(),
             generate_tradingview=tradingview,
             generate_csv=csv,
             generate_json=json,
@@ -195,14 +195,14 @@ def _execute_backtest(
             raise e
     except Exception as e:
         # Store exception in database (only for UI dashboard)
-        if not jh.should_execute_silently():
+        if not nh.should_execute_silently():
             import traceback
             from nezuko.models.BacktestSession import store_backtest_session_exception, update_backtest_session_status
             store_backtest_session_exception(client_id, str(e), traceback.format_exc())
             update_backtest_session_status(client_id, 'stopped')
         raise
 
-    if result and not jh.should_execute_silently():
+    if result and not nh.should_execute_silently():
         sync_publish('alert', {
             'message': f"Successfully executed backtest simulation in: {result['execution_duration']} seconds",
             'type': 'success'
@@ -266,11 +266,11 @@ def _handle_sync_no_candles(e, start_date, exchange):
     if match:
         symbol = match.group(1)
         message = f'Missing trading candles for {symbol} on {exchange} from {start_date}'
-        warmup_num = jh.get_config('env.data.warmup_candles_num', 210)
+        warmup_num = nh.get_config('env.data.warmup_candles_num', 210)
         if warmup_num > 0:
-            start_date = jh.date_to_timestamp(start_date) - (
-                warmup_num * jh.timeframe_to_one_minutes(jh.max_timeframe(config['app']['considering_timeframes'])) * 2 * 60_000)
-            start_date = jh.timestamp_to_date(start_date)
+            start_date = nh.date_to_timestamp(start_date) - (
+                warmup_num * nh.timeframe_to_one_minutes(nh.max_timeframe(config['app']['considering_timeframes'])) * 2 * 60_000)
+            start_date = nh.timestamp_to_date(start_date)
         sync_publish(
             "missing_candles",
             {
@@ -381,7 +381,7 @@ def _get_add_horizontal_line_to_extra_chart():
 
 def _handle_missing_candles(exchange: str, symbol: str, start_date: int, message: str = None):
     """Helper function to handle missing candles scenarios"""
-    formatted_date = jh.timestamp_to_date(start_date)
+    formatted_date = nh.timestamp_to_date(start_date)
     if message is None:
         message = f'Missing trading candles for {symbol} on {exchange} from {formatted_date}'
     
@@ -405,8 +405,8 @@ def _handle_missing_candles(exchange: str, symbol: str, start_date: int, message
 
 
 def load_candles(start_date: int, finish_date: int) -> Tuple[dict, dict]:
-    warmup_num = jh.get_config('env.data.warmup_candles_num', 210)
-    max_timeframe = jh.max_timeframe(config['app']['considering_timeframes'])
+    warmup_num = nh.get_config('env.data.warmup_candles_num', 210)
+    max_timeframe = nh.max_timeframe(config['app']['considering_timeframes'])
 
     # load and add required warm-up candles for backtest, and then Prepare trading candles
     trading_candles = {}
@@ -435,13 +435,13 @@ def load_candles(start_date: int, finish_date: int) -> Tuple[dict, dict]:
             _handle_missing_candles(exchange, symbol, start_date)
 
         # add trading candles
-        trading_candles[jh.key(exchange, symbol)] = {
+        trading_candles[nh.key(exchange, symbol)] = {
             'exchange': exchange,
             'symbol': symbol,
             'candles': trading_candle_arr
         }
 
-        warmup_candles[jh.key(exchange, symbol)] = {
+        warmup_candles[nh.key(exchange, symbol)] = {
             'exchange': exchange,
             'symbol': symbol,
             'candles': warmup_candles_arr
@@ -454,7 +454,7 @@ def _handle_warmup_candles(warmup_candles: dict, start_date: str) -> None:
     try:
         for c in config['app']['considering_candles']:
             exchange, symbol = c[0], c[1]
-            candle_service.inject_warmup_candles_to_store(warmup_candles[jh.key(exchange, symbol)]['candles'], exchange, symbol)
+            candle_service.inject_warmup_candles_to_store(warmup_candles[nh.key(exchange, symbol)]['candles'], exchange, symbol)
     except ValueError as e:
         # Extract exchange and symbol from error message
         match = re.search(r"for (.*?)/(.*?)\?", str(e))
@@ -462,12 +462,12 @@ def _handle_warmup_candles(warmup_candles: dict, start_date: str) -> None:
             exchange, symbol = match.groups()
             
             # Calculate warmup start date using the same logic as load_candles()
-            warmup_num = jh.get_config('env.data.warmup_candles_num', 210)
-            max_timeframe = jh.max_timeframe(config['app']['considering_timeframes'])
+            warmup_num = nh.get_config('env.data.warmup_candles_num', 210)
+            max_timeframe = nh.max_timeframe(config['app']['considering_timeframes'])
             # Convert max_timeframe to minutes and multiply by warmup_num
             warmup_minutes = TIMEFRAME_TO_ONE_MINUTES[max_timeframe] * warmup_num
-            warmup_start_timestamp = jh.date_to_timestamp(start_date) - (warmup_minutes * 60_000)
-            warmup_start_date = jh.timestamp_to_date(warmup_start_timestamp)
+            warmup_start_timestamp = nh.date_to_timestamp(start_date) - (warmup_minutes * 60_000)
+            warmup_start_date = nh.timestamp_to_date(warmup_start_timestamp)
             # Publish the missing candles error to the frontend
             # This will trigger the alert in the BacktestTab.vue component
             # so that the user can import the missing candles
@@ -547,7 +547,7 @@ def _step_simulator(
                                      with_generation=False)
 
             # print short candle
-            if jh.is_debuggable('shorter_period_candles'):
+            if nh.is_debuggable('shorter_period_candles'):
                 candle_service.print_candle(short_candle, True, symbol)
 
             _simulate_price_change_effect(short_candle, exchange, symbol)
@@ -587,7 +587,7 @@ def _step_simulator(
                 r.strategy._execute()
             elif (i + 1) % count == 0:
                 # print candle
-                if jh.is_debuggable('trading_candles'):
+                if nh.is_debuggable('trading_candles'):
                     candle_service.print_candle(candle_service.get_current_candle(r.exchange, r.symbol, r.timeframe), False,
                                  r.symbol)
                 r.strategy._execute()
@@ -664,7 +664,7 @@ def _prepare_routes(
     for r in router.routes:
         # if the r.strategy is str read it from file
         if isinstance(r.strategy_name, str):
-            StrategyClass = jh.get_strategy_class(r.strategy_name)
+            StrategyClass = nh.get_strategy_class(r.strategy_name)
         # else it is a class object so just use it
         else:
             StrategyClass = r.strategy_name
@@ -687,7 +687,7 @@ def _prepare_routes(
         # read the dna from strategy's dna() and use it for injecting inject hyperparameters
         # first convert DNS string into hyperparameters
         if len(r.strategy.dna()) > 0 and hyperparameters is None:
-            hyperparameters = jh.dna_to_hp(
+            hyperparameters = nh.dna_to_hp(
                 r.strategy.hyperparameters(), r.strategy.dna()
             )
 
@@ -704,19 +704,19 @@ def _prepare_routes(
             if candles_pipeline_class is not None:
                 # Use the provided pipeline class with kwargs if available
                 kwargs = candles_pipeline_kwargs or {}
-                candles_pipeline[jh.key(r.exchange, r.symbol)] = candles_pipeline_class(**kwargs)
+                candles_pipeline[nh.key(r.exchange, r.symbol)] = candles_pipeline_class(**kwargs)
             else:
                 # Otherwise, fall back to the strategy's pipeline
-                candles_pipeline[jh.key(r.exchange, r.symbol)] = r.strategy.candles_pipeline()
+                candles_pipeline[nh.key(r.exchange, r.symbol)] = r.strategy.candles_pipeline()
         else: # normal backtest
-            candles_pipeline[jh.key(r.exchange, r.symbol)] = None
+            candles_pipeline[nh.key(r.exchange, r.symbol)] = None
 
         store.positions.get_position(r.exchange, r.symbol).strategy = r.strategy
 
     # Ensure pipelines exist for data routes as well (no strategy attached)
     # Keys in `candles` include both trading and data routes; provide a pipeline (or None) for each
     for dr in getattr(router, 'data_routes', []) or []:
-        key = jh.key(dr.exchange, dr.symbol)
+        key = nh.key(dr.exchange, dr.symbol)
         if key in candles_pipeline:
             continue
         if with_candles_pipeline and candles_pipeline_class is not None:
@@ -861,17 +861,17 @@ def _check_for_liquidations(candle: np.ndarray, exchange: str, symbol: str) -> N
         return
 
     if candle_service.candle_includes_price(candle, p.liquidation_price):
-        closing_order_side = jh.closing_side(p.type)
+        closing_order_side = nh.closing_side(p.type)
 
         # create the market order that is used as the liquidation order
         order = Order({
-            'id': jh.generate_unique_id(),
+            'id': nh.generate_unique_id(),
             'symbol': symbol,
             'exchange': exchange,
             'side': closing_order_side,
             'type': order_types.MARKET,
             'reduce_only': True,
-            'qty': jh.prepare_qty(p.qty, closing_order_side),
+            'qty': nh.prepare_qty(p.qty, closing_order_side),
             'price': p.bankruptcy_price
         })
 
@@ -910,7 +910,7 @@ def _generate_outputs(
     if generate_equity_curve:
         result["equity_curve"] = charts.equity_curve(benchmark)
     if generate_logs:
-        result["logs"] = f"storage/logs/backtest-mode/{jh.get_session_id()}.txt"
+        result["logs"] = f"storage/logs/backtest-mode/{nh.get_session_id()}.txt"
     return result
 
 
@@ -1209,7 +1209,7 @@ def _execute_routes(candle_index: int, candles_step: int) -> None:
             r.strategy._execute()
         elif (candle_index + candles_step) % count == 0:
             # print candle
-            if jh.is_debuggable("trading_candles"):
+            if nh.is_debuggable("trading_candles"):
                 candle_service.print_candle(
                     candle_service.get_current_candle(
                         r.exchange, r.symbol, r.timeframe

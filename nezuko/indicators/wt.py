@@ -1,7 +1,7 @@
 from collections import namedtuple
 import numpy as np
 from nezuko.helpers import slice_candles
-import nezuko_rust
+import jesse_rust
 
 Wavetrend = namedtuple('Wavetrend', ['wt1', 'wt2', 'wtCrossUp', 'wtCrossDown', 'wtOversold', 'wtOverbought', 'wtVwap'])
 
@@ -32,7 +32,7 @@ def wt(candles: np.ndarray, wtchannellen: int = 9, wtaveragelen: int = 12, wtmal
     candles = slice_candles(candles, sequential)
     
     # Use the Rust implementation
-    wt1, wt2, wtCrossUp, wtCrossDown, wtOversold, wtOverbought, wtVwap = nezuko_rust.wt(
+    wt1, wt2, wtCrossUp, wtCrossDown, wtOversold, wtOverbought, wtVwap = jesse_rust.wt(
         candles, 
         wtchannellen, 
         wtaveragelen, 
