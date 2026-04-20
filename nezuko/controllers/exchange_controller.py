@@ -62,13 +62,15 @@ def delete_exchange_api_keys_endpoint(json_request: DeleteExchangeApiKeyRequestJ
 
 def get_exchange_supported_symbols(exchange: str) -> JSONResponse:
     # first try to get from cache
-    cache_key = f'exchange-symbols:{exchange}'
+    import json
+    cache_key = f'exchange-symbols-v2:{exchange}'
+    from nezuko.services.redis import sync_redis
     if sync_redis is not None:
         try:
             cached_result = sync_redis.get(cache_key)
             if cached_result is not None:
                 return JSONResponse({
-                    'data': eval(cached_result)
+                    'data': json.loads(cached_result)
                 }, status_code=200)
         except Exception:
             pass
@@ -85,7 +87,7 @@ def get_exchange_supported_symbols(exchange: str) -> JSONResponse:
         arr = driver.get_available_symbols()
         # cache successful result for 5 minutes
         if sync_redis is not None:
-            sync_redis.setex(cache_key, 300, str(arr))
+            sync_redis.setex(cache_key, 300, json.dumps(arr))
     except Exception as e:
         return JSONResponse({
             'error': str(e)
