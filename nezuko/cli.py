@@ -1,7 +1,7 @@
 import time
 
 import click
-import pkg_resources
+from importlib.metadata import version, PackageNotFoundError
 import uvicorn
 
 import nezuko.helpers as nh
@@ -9,8 +9,13 @@ from nezuko.services.multiprocessing import process_manager
 from nezuko.services.web import fastapi_app
 
 
+try:
+    __version__ = version("nezuko")
+except PackageNotFoundError:
+    __version__ = "unknown"
+
 @click.group()
-@click.version_option(pkg_resources.get_distribution("nezuko").version)
+@click.version_option(__version__)
 def cli() -> None:
     """CLI entrypoint for Nezuko."""
     pass
@@ -42,9 +47,8 @@ def run() -> None:
 ╚═╝  ╚═══╝╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ 
                                                        
     """
-    version = pkg_resources.get_distribution("nezuko").version
     print(welcome_message)
-    print(f"Main Framework Version: {version}")
+    print(f"Main Framework Version: {__version__}")
 
     # Check if nezuko-live is installed and display its version
     if nh.has_live_trade_plugin():

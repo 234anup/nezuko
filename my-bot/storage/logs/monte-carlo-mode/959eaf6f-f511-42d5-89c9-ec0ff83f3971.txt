@@ -1,0 +1,10 @@
+[2026-04-20T03:07:26]: Successfully started Monte Carlo session with 1 CPU cores
+[2026-04-20T03:07:26]: Monte Carlo session started with 1 CPU cores
+[2026-04-20T03:07:26]: Run trades: True, Run candles: True
+[2026-04-20T03:07:26]: Starting trades simulation...
+[2026-04-20T03:07:38]: Trades simulation completed
+[2026-04-20T03:07:38]: Starting candles simulation...
+[2026-04-20T03:07:38]: Calling _run_candles_with_progress with 200 scenarios
+[2026-04-20T03:07:38]: Pipeline: moving_block_bootstrap, kwargs: {'batch_size': 10080, 'close_sigma': 0.001, 'high_sigma': 0.0001, 'low_sigma': 0.0001}
+[2026-04-20T03:07:38]: Inside _run_candles_with_progress
+[2026-04-20T03:07:38]: About to call monte_carlo_candles with 1 candle datasets
