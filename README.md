@@ -20,11 +20,6 @@ Algo-trading was 😵‍💫, we made it 🤩
 
 Nezuko is an advanced crypto trading framework that aims to **simplify** **researching** and defining **YOUR OWN trading strategies** for backtesting, optimizing, and live trading.
 
-## What is Nezuko?
-Watch this video to get a quick overview of Nezuko:
-
-[![Nezuko Overview](https://img.youtube.com/vi/0EqN3OOqeJM/0.jpg)](https://www.youtube.com/watch?v=0EqN3OOqeJM)
-
 ## Why Nezuko?
 In short, Nezuko is more **accurate** than other solutions, and way more **simple**. 
 In fact, it is so simple that in case you already know Python, you can get started today, in **matter of minutes**, instead of **weeks and months**. 
@@ -45,8 +40,6 @@ In fact, it is so simple that in case you already know Python, you can get start
 - 🔔 **Advanced Alerts**: Create real-time alerts within your strategies for effective monitoring.
 - 🤖 **NezukoGPT**: Nezuko has its own GPT, NezukoGPT, that can help you write strategies, optimize them, debug them, and much more.
 - 🔧 **Built-in Code Editor**: Write, edit, and debug your strategies with a built-in code editor.
-- 📺 **Youtube Channel**: Nezuko has a Youtube channel with screencast tutorials that go through example strategies step by step.
-
 ## Dive Deeper into Nezuko's Capabilities
 
 ### Stupid Simple
@@ -115,7 +108,6 @@ documentation is **short yet very informative**.
 
 - [⚡️ Website](https://nezuko.trade)
 - [🎓 Documentation](https://docs.nezuko.trade)
-- [🎥 Youtube channel (screencast tutorials)](https://nezuko.trade/youtube)
 - [🛟 Help center](https://nezuko.trade/help)
 - [💬 Discord community](https://nezuko.trade/discord)
 - [🤖 NezukoGPT](https://nezuko.trade/gpt) (Requires a free account)
